@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+build/
+.dart_tool/
+*.jks
+key.properties
+.DS_Store
+app/android/
+upload.bat
