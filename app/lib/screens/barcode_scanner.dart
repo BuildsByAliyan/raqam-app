@@ -37,10 +37,10 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
   // shares one palette. ──
   static const Color _kBg          = Color(0xFF0F0F0F);
   static const Color _kDarkSurface = Color(0xFF1D1D1D);
-  static const Color _kAccent      = Color(0xFF7C3AED);
-  static const Color _kAccentDark  = Color(0xFF6D28D9);
+  static const Color _kAccent      = Color(0xFFF7931E);
+  static const Color _kAccentDark  = Color(0xFFD97A0B);
   static const Color _kBorder      = Color(0x1EFFFFFF);
-  static const Color _kTextDark    = Color(0xFF150F24);
+  static const Color _kTextDark    = Color(0xFF1A1206);
 
   final MobileScannerController _controller = MobileScannerController();
   bool _handled    = false; // prevents popping twice on rapid duplicate frames
@@ -168,7 +168,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
                       permissionDenied
                           ? Icons.no_photography_rounded
                           : Icons.error_outline_rounded,
-                      color: const Color(0xFFA78BFA),
+                      color: const Color(0xFFFFB04D),
                       size:  48,
                     ),
                     const SizedBox(height: 16),
@@ -201,7 +201,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
                       child: Text(
                         'Wapis Jayein',
                         style: GoogleFonts.plusJakartaSans(
-                          color:      const Color(0xFFA78BFA),
+                          color:      const Color(0xFFFFB04D),
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -333,7 +333,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
                         const SizedBox(width: 8),
                         const Icon(
                           Icons.file_upload_outlined,
-                          color: const Color(0xFFA78BFA),
+                          color: const Color(0xFFFFB04D),
                           size:  18,
                         ),
                       ],
@@ -381,7 +381,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
                       _torchOn
                           ? Icons.flash_on_rounded
                           : Icons.flash_off_rounded,
-                      color: Colors.white,
+                      color: _kTextDark,
                       size:  26,
                     ),
                   ),

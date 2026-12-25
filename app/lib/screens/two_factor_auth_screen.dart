@@ -83,10 +83,10 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
   static const Color _kBg = Color(0xFF0F0F0F);
   static const Color _kFieldBg = Color(0xFF1D1D1D);
   static const Color _kFieldBorder = Color(0x1EFFFFFF);
-  static const Color _kAccent = Color(0xFF7C3AED);
+  static const Color _kAccent = Color(0xFFF7931E);
   static const Color _kTextPrimary = Color(0xFFF8F8F8);
   static const Color _kSubtext = Color(0xFF9A9A9A);
-  static const Color _kTextOnAccent = Color(0xFF150F24);
+  static const Color _kTextOnAccent = Color(0xFF1A1206);
   static const Color _kErrorColor = Color(0xFFFF4D4D);
 
   // Cache text styles once instead of re-invoking GoogleFonts.* on every
@@ -415,7 +415,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: _kAccent,
-              foregroundColor: Colors.white,
+              foregroundColor: _kTextOnAccent,
               elevation: 0,
               shape:
                   RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -430,7 +430,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
-                        strokeWidth: 2.4, color: Colors.white),
+                        strokeWidth: 2.4, color: _kTextOnAccent),
                   )
                 : Text('Continue', style: _kButtonStyle),
           ),
@@ -498,7 +498,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(Icons.copy_rounded, color: const Color(0xFFA78BFA), size: 18),
+                Icon(Icons.copy_rounded, color: const Color(0xFFFFB04D), size: 18),
               ],
             ),
           ),
@@ -510,7 +510,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: _kAccent,
-              foregroundColor: Colors.white,
+              foregroundColor: _kTextOnAccent,
               elevation: 0,
               shape:
                   RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -582,7 +582,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: _kAccent,
-              foregroundColor: Colors.white,
+              foregroundColor: _kTextOnAccent,
               elevation: 0,
               shape:
                   RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -593,7 +593,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
-                        strokeWidth: 2.4, color: Colors.white),
+                        strokeWidth: 2.4, color: _kTextOnAccent),
                   )
                 : Text('Verify & Enable', style: _kButtonStyle),
           ),
@@ -608,7 +608,7 @@ class _TwoFactorAuthScreenState extends State<TwoFactorAuthScreen> {
                     ? 'Resend code'
                     : 'Resend code in ${_resendSeconds}s',
                 style: GoogleFonts.plusJakartaSans(
-                  color: _resendSeconds == 0 ? const Color(0xFFA78BFA) : _kSubtext,
+                  color: _resendSeconds == 0 ? const Color(0xFFFFB04D) : _kSubtext,
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                 ),

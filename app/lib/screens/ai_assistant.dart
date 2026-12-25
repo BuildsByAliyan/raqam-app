@@ -53,11 +53,11 @@ class _AIAssistantScreenState extends State<AIAssistantScreen>
   static const Color _kBg          = Color(0xFF0F0F0F);
   static const Color _kDarkSurface = Color(0xFF1D1D1D);
   static const Color _kDarkMuted   = Color(0xFF2E2E2E);
-  static const Color _kAccent      = Color(0xFF7C3AED);
-  static const Color _kAccentDark  = Color(0xFF6D28D9);
+  static const Color _kAccent      = Color(0xFFF7931E);
+  static const Color _kAccentDark  = Color(0xFFD97A0B);
   static const Color _kBorder      = Color(0x1EFFFFFF);
   static const Color _kTextWhite   = Color(0xFFF8F8F8);
-  static const Color _kTextDark    = Color(0xFF150F24);
+  static const Color _kTextDark    = Color(0xFF1A1206);
   static const Color _kTextMuted   = Color(0xFF9A9A9A);
   static const Color _kNavBg       = Color(0xFF0F0F0F);
   static const Color _kErrorColor  = Color(0xFFFF4D4D);
@@ -283,7 +283,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen>
                           child: Row(
                             children: [
                               const Icon(Icons.bolt_rounded,
-                                  color: const Color(0xFFA78BFA), size: 18),
+                                  color: const Color(0xFFFFB04D), size: 18),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
@@ -381,7 +381,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen>
               ),
               child: const Icon(
                 Icons.arrow_back_rounded,
-                color: const Color(0xFFA78BFA),
+                color: const Color(0xFFFFB04D),
                 size: 22,
               ),
             ),
@@ -404,7 +404,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen>
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => const Icon(
                   Icons.auto_awesome_rounded,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                   size: 22,
                 ),
               ),
@@ -450,7 +450,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen>
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => const Icon(
                   Icons.auto_awesome_rounded,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                   size: 22,
                 ),
               ),
@@ -509,7 +509,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen>
                 child: isUser
                     ? const Icon(
                         Icons.person_rounded,
-                        color: const Color(0xFFA78BFA),
+                        color: const Color(0xFFFFB04D),
                         size: 18,
                       )
                     : isError

@@ -215,8 +215,8 @@ class _InvoiceListScreenState extends State<InvoiceListScreen>
   static const Color _kDark        = Color(0xFF0F0F0F);
   static const Color _kDarkSurface = Color(0xFF1D1D1D);
   static const Color _kBorder      = Color(0x1EFFFFFF);
-  static const Color _kAccent      = Color(0xFF7C3AED);
-  static const Color _kAccentDark  = Color(0xFF6D28D9);
+  static const Color _kAccent      = Color(0xFFF7931E);
+  static const Color _kAccentDark  = Color(0xFFD97A0B);
   static const Color _kTextDark    = Color(0xFF0F0F0F);
   static const Color _kTextWhite   = Color(0xFFF8F8F8);
   static const Color _kTextMuted   = Color(0xFF9A9A9A);
@@ -531,7 +531,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen>
                         'Haan, Mil Gaye',
                         style: GoogleFonts.plusJakartaSans(
                           fontWeight: FontWeight.w800,
-                          color:      Colors.white,
+                          color:      _kTextDark,
                         ),
                       ),
                     ),
@@ -677,7 +677,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen>
                       padding: EdgeInsets.fromLTRB(0, 80, 0, 130),
                       child: Center(
                         child: CircularProgressIndicator(
-                          color: Color(0xFF7C3AED),
+                          color: Color(0xFFF7931E),
                         ),
                       ),
                     ),
@@ -771,7 +771,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen>
                 ),
                 child: const Icon(
                   Icons.arrow_back_ios_new_rounded,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                   size:  18,
                 ),
               ),
@@ -804,7 +804,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen>
               ),
               child: const Icon(
                 Icons.qr_code_scanner_rounded,
-                color: const Color(0xFFA78BFA),
+                color: const Color(0xFFFFB04D),
                 size:  20,
               ),
             ),
@@ -957,7 +957,7 @@ class _HeroBannerCarouselState extends State<_HeroBannerCarousel> {
               height:   6,
               decoration: BoxDecoration(
                 color: isActive
-                    ? const Color(0xFF7C3AED)
+                    ? const Color(0xFFF7931E)
                     : const Color(0xFFE0E0E0),
                 borderRadius: BorderRadius.circular(3),
               ),
@@ -1057,7 +1057,7 @@ class _FilterChipsRow extends StatelessWidget {
 
   const _FilterChipsRow({required this.active, required this.onSelect});
 
-  static const Color _kAccent    = Color(0xFF7C3AED);
+  static const Color _kAccent    = Color(0xFFF7931E);
   static const Color _kBorder    = Color(0x140F0F0F);
   static const Color _kTextDark  = Color(0xFF0F0F0F);
   static const Color _kTextMuted = Color(0xFF8A8A8A);
@@ -1089,7 +1089,7 @@ class _FilterChipsRow extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize:   13,
                   fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-                  color: isActive ? Colors.white : _kTextMuted,
+                  color: isActive ? _kTextDark : _kTextMuted,
                 ),
               ),
             ),
@@ -1114,7 +1114,7 @@ class _NewInvoiceButton extends StatelessWidget {
         width:  38,
         height: 38,
         decoration: BoxDecoration(
-          color:        const Color(0xFF7C3AED),
+          color:        const Color(0xFFF7931E),
           borderRadius: BorderRadius.circular(10),
         ),
         child: const Icon(
@@ -1146,8 +1146,8 @@ class _InvoiceCard extends StatelessWidget {
 
   static const Color _kBorder     = Color(0x140F0F0F);
   static const Color _kDark       = Color(0xFF0F0F0F);
-  static const Color _kAccent     = Color(0xFF7C3AED);
-  static const Color _kAccentDark = Color(0xFF8B5CF6);
+  static const Color _kAccent     = Color(0xFFF7931E);
+  static const Color _kAccentDark = Color(0xFFFFA53D);
   static const Color _kTextDark   = Color(0xFF0F0F0F);
   static const Color _kTextMuted  = Color(0xFF8A8A8A);
   static const Color _kRed        = Color(0xFFFF4444);
@@ -1182,7 +1182,7 @@ class _InvoiceCard extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize:   14,
                     fontWeight: FontWeight.w700,
-                    color:      const Color(0xFFA78BFA),
+                    color:      const Color(0xFFFFB04D),
                   ),
                 ),
               ),
@@ -1428,7 +1428,7 @@ class _BottomNavBar extends StatelessWidget {
                   ? item['activeIcon'] as IconData
                   : item['inactiveIcon'] as IconData,
               color: isSelected
-                  ? const Color(0xFF7C3AED)
+                  ? const Color(0xFFF7931E)
                   : const Color(0xFF6B6B6B),
               size: 23,
             ),
@@ -1440,7 +1440,7 @@ class _BottomNavBar extends StatelessWidget {
                 fontWeight:    isSelected ? FontWeight.w700 : FontWeight.w600,
                 letterSpacing: 0.4,
                 color: isSelected
-                    ? const Color(0xFF7C3AED)
+                    ? const Color(0xFFF7931E)
                     : const Color(0xFF6B6B6B),
               ),
             ),

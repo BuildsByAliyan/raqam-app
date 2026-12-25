@@ -52,8 +52,8 @@ class _SplashScreenState extends State<SplashScreen>
   // ============================================================
   static const Color _kBg          = Color(0xFF0F0F0F); // deep black (base)
   static const Color _kCard        = Color(0xFF1D1D1D); // card / box surface
-  static const Color _kAccent      = Color(0xFF7C3AED); // primary accent (lime green)
-  static const Color _kAccentAlt   = Color(0xFF6D28D9); // secondary accent (deep moss green)
+  static const Color _kAccent      = Color(0xFFF7931E); // primary accent (lime green)
+  static const Color _kAccentAlt   = Color(0xFFD97A0B); // secondary accent (deep moss green)
   static const Color _kTextMuted   = Color(0xFF9A9A9A); // muted text, readable on black
   static const Color _kTextDimmed  = Color(0xFF2E2E2E); // very dim text / meta labels
   static const Color _kProgressBg  = Color(0xFF1D1D1D); // progress track
@@ -369,7 +369,7 @@ class _BackgroundGlow extends StatelessWidget {
               width:  size.width * 0.5,
               height: size.width * 0.5,
               decoration: BoxDecoration(
-                color:  const Color(0xFF7C3AED).withOpacity(0.05),
+                color:  const Color(0xFFF7931E).withOpacity(0.05),
                 shape: BoxShape.circle,
               ),
             ),
@@ -382,7 +382,7 @@ class _BackgroundGlow extends StatelessWidget {
               width:  size.width * 0.45,
               height: size.width * 0.45,
               decoration: BoxDecoration(
-                color:  const Color(0xFF6D28D9).withOpacity(0.03),
+                color:  const Color(0xFFD97A0B).withOpacity(0.03),
                 shape: BoxShape.circle,
               ),
             ),
@@ -412,12 +412,12 @@ class _LogoBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(_kBoxRadius),
         // Subtle lime border + soft glow, matches the new theme
         border: Border.all(
-          color: const Color(0xFF7C3AED).withOpacity(0.18),
+          color: const Color(0xFFF7931E).withOpacity(0.18),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6D28D9).withOpacity(0.12),
+            color: const Color(0xFFD97A0B).withOpacity(0.12),
             blurRadius: 24,
             spreadRadius: 2,
           ),
@@ -434,7 +434,7 @@ class _LogoBox extends StatelessWidget {
           // ✅ Fallback icon if asset not yet added
           errorBuilder: (_, __, ___) => const Icon(
             Icons.storefront_rounded,
-            color: Color(0xFF7C3AED),
+            color: Color(0xFFF7931E),
             size:  60,
           ),
         ),
@@ -520,7 +520,7 @@ class _ProgressSection extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF6D28D9), Color(0xFF7C3AED)],
+                      colors: [Color(0xFFD97A0B), Color(0xFFF7931E)],
                     ),
                     borderRadius: BorderRadius.circular(10),
                   ),

@@ -341,18 +341,18 @@ class _DashboardHomeScreenState extends State<DashboardHomeScreen>
   // Muted dark surface — inactive chips / hairlines on dark bg.
   static const Color _kDarkMuted   = Color(0xFF2E2E2E);
   // Primary accent — signature lime-green, the hero card's gradient color.
-  static const Color _kAccent      = Color(0xFF7C3AED);
+  static const Color _kAccent      = Color(0xFFF7931E);
   // Deeper moss-green — gradient's dark end, asterisk motif, shadows, and
   // anything needing more contrast than the flat #D4F158 accent.
-  static const Color _kAccentDark  = Color(0xFF6D28D9);
+  static const Color _kAccentDark  = Color(0xFFD97A0B);
   // Subtle hairline border, tuned for use on dark surfaces.
   static const Color _kBorder      = Color(0x1EFFFFFF);
   static const Color _kTextWhite   = Color(0xFFF8F8F8);
-  static const Color _kTextDark    = Color(0xFF150F24);
+  static const Color _kTextDark    = Color(0xFF1A1206);
   static const Color _kTextMuted   = Color(0xFF9A9A9A);
   static const Color _kRed         = Color(0xFFFF4D4D);
-  static const Color _kOrange      = Color(0xFF8B5CF6);
-  static const Color _kGreen       = Color(0xFF7C3AED);
+  static const Color _kOrange      = Color(0xFFFFA53D);
+  static const Color _kGreen       = Color(0xFFF7931E);
   static const Color _kNavBg       = Color(0xFF0F0F0F);
 
   // ============================================================
@@ -530,7 +530,7 @@ class _DashboardHomeScreenState extends State<DashboardHomeScreen>
               'Item Add Karo',
               style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w700,
-                color:      Colors.white,
+                color:      _kTextDark,
               ),
             ),
           ),
@@ -1378,7 +1378,7 @@ class _AppDrawerState extends State<_AppDrawer> {
             Container(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
               decoration: const BoxDecoration(
-                color: Color(0xFF7C3AED),
+                color: Color(0xFFF7931E),
                 borderRadius: BorderRadius.only(
                   bottomLeft:  Radius.circular(28),
                   bottomRight: Radius.circular(28),
@@ -1424,7 +1424,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                                   style: GoogleFonts.plusJakartaSans(
                                     fontSize:   14,
                                     fontWeight: FontWeight.w800,
-                                    color:      const Color(0xFF7C3AED),
+                                    color:      const Color(0xFFF7931E),
                                   ),
                                 ),
                               ),
@@ -1467,14 +1467,14 @@ class _AppDrawerState extends State<_AppDrawer> {
                           child: Theme(
                             data: Theme.of(context).copyWith(
                               textSelectionTheme: const TextSelectionThemeData(
-                                cursorColor:          Color(0xFF8B5CF6),
-                                selectionColor:        Color(0x405515D7),
-                                selectionHandleColor: Color(0xFF8B5CF6),
+                                cursorColor:          Color(0xFFFFA53D),
+                                selectionColor:        Color(0x40D77E15),
+                                selectionHandleColor: Color(0xFFFFA53D),
                               ),
                             ),
                             child: TextField(
                               controller: _searchCtrl,
-                              cursorColor: const Color(0xFF8B5CF6),
+                              cursorColor: const Color(0xFFFFA53D),
                               style: GoogleFonts.plusJakartaSans(
                                 color:    const Color(0xFFF8F8F8),
                                 fontSize: 14,
@@ -1519,14 +1519,14 @@ class _AppDrawerState extends State<_AppDrawer> {
                             },
                             child: const Icon(
                               Icons.close_rounded,
-                              color: Color(0xFF7C3AED),
+                              color: Color(0xFFF7931E),
                               size:  20,
                             ),
                           )
                         else
                           const Icon(
                             Icons.search_rounded,
-                            color: Color(0xFF7C3AED),
+                            color: Color(0xFFF7931E),
                             size:  22,
                           ),
                       ],
@@ -1564,7 +1564,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize:   15,
                               fontWeight: FontWeight.w700,
-                              color:      const Color(0xFF150F24),
+                              color:      const Color(0xFF1A1206),
                             ),
                           ),
                           const Icon(
@@ -1652,7 +1652,7 @@ class _DrawerItem extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.subtitle,
-    this.iconColor = const Color(0xFF7C3AED),
+    this.iconColor = const Color(0xFFF7931E),
     // Card rows now sit on a black background, so labels default to
     // white; the flat (non-card) Logout row still sits directly on the
     // white sheet and passes its own dark/red textColor explicitly.
@@ -1675,7 +1675,7 @@ class _DrawerItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: isDanger
                 ? iconColor.withOpacity(0.14)
-                : const Color(0xFF7C3AED),
+                : const Color(0xFFF7931E),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
@@ -1735,7 +1735,7 @@ class _DrawerItem extends StatelessWidget {
         decoration: BoxDecoration(
           // Black card, matching the dashboard's dark theme, so each row
           // stands out clearly against the white "Menu List" sheet.
-          color:        const Color(0xFF150F24),
+          color:        const Color(0xFF1A1206),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withOpacity(0.06)),
         ),
@@ -1799,11 +1799,11 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
             gradient: const LinearGradient(
               begin:  Alignment.topLeft,
               end:    Alignment.bottomRight,
-              colors: [Color(0xFF9A6EF1), Color(0xFF621FE9)],
+              colors: [Color(0xFFF1B56E), Color(0xFFE98C1F)],
             ),
             boxShadow: [
               BoxShadow(
-                color:      const Color(0xFF6D28D9).withOpacity(0.32),
+                color:      const Color(0xFFD97A0B).withOpacity(0.32),
                 blurRadius: 28,
                 offset:     const Offset(0, 16),
               ),
@@ -1823,7 +1823,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                   child: Icon(
                     Icons.add_rounded,
                     size:  190,
-                    color: const Color(0xFF6D28D9).withOpacity(0.45),
+                    color: const Color(0xFFD97A0B).withOpacity(0.45),
                   ),
                 ),
                 Positioned(
@@ -1834,7 +1834,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                     child: Icon(
                       Icons.add_rounded,
                       size:  190,
-                      color: const Color(0xFF6D28D9).withOpacity(0.45),
+                      color: const Color(0xFFD97A0B).withOpacity(0.45),
                     ),
                   ),
                 ),
@@ -1858,7 +1858,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                                   fontSize:      12,
                                   fontWeight:    FontWeight.w700,
                                   letterSpacing: 1.2,
-                                  color:         const Color(0xFF270A63),
+                                  color:         const Color(0xFF633A0A),
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -1870,7 +1870,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize:   18,
                                       fontWeight: FontWeight.w800,
-                                      color:      const Color(0xFF150F24),
+                                      color:      const Color(0xFF1A1206),
                                     ),
                                   ),
                                   widget.isLoading
@@ -1880,7 +1880,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                                           child: CircularProgressIndicator(
                                             strokeWidth: 3,
                                             valueColor: AlwaysStoppedAnimation<Color>(
-                                              Color(0xFF150F24),
+                                              Color(0xFF1A1206),
                                             ),
                                           ),
                                         )
@@ -1890,7 +1890,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                                             fontSize:      38,
                                             fontWeight:    FontWeight.w900,
                                             letterSpacing: -1,
-                                            color:         const Color(0xFF150F24),
+                                            color:         const Color(0xFF1A1206),
                                             height:        1.0,
                                           ),
                                         ),
@@ -1900,14 +1900,14 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                                     child: Container(
                                       padding: const EdgeInsets.all(6),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFF150F24).withOpacity(0.10),
+                                        color: const Color(0xFF1A1206).withOpacity(0.10),
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
                                         _hidden
                                             ? Icons.visibility_off_rounded
                                             : Icons.visibility_rounded,
-                                        color: const Color(0xFF150F24),
+                                        color: const Color(0xFF1A1206),
                                         size:  15,
                                       ),
                                     ),
@@ -1929,7 +1929,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                               horizontal: 10, vertical: 5,
                             ),
                             decoration: BoxDecoration(
-                              color:        const Color(0xFF150F24),
+                              color:        const Color(0xFF1A1206),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Row(
@@ -1937,7 +1937,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                               children: [
                                 const Icon(
                                   Icons.north_east_rounded,
-                                  color: Color(0xFF7C3AED),
+                                  color: Color(0xFFF7931E),
                                   size:  13,
                                 ),
                                 const SizedBox(width: 3),
@@ -1946,7 +1946,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                                   style: GoogleFonts.plusJakartaSans(
                                     fontSize:   12,
                                     fontWeight: FontWeight.w700,
-                                    color:      const Color(0xFF7C3AED),
+                                    color:      const Color(0xFFF7931E),
                                   ),
                                 ),
                               ],
@@ -1958,7 +1958,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize:   12,
                               fontWeight: FontWeight.w500,
-                              color:      const Color(0xFF150F24).withOpacity(0.55),
+                              color:      const Color(0xFF1A1206).withOpacity(0.55),
                             ),
                           ),
                           const Spacer(),
@@ -1969,7 +1969,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                               fontWeight:    FontWeight.w900,
                               fontStyle:     FontStyle.italic,
                               letterSpacing: 0.5,
-                              color:         const Color(0xFF150F24).withOpacity(0.85),
+                              color:         const Color(0xFF1A1206).withOpacity(0.85),
                             ),
                           ),
                         ],
@@ -2048,7 +2048,7 @@ class _HeroAction extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.badge,
-    this.iconColor = const Color(0xFF150F24),
+    this.iconColor = const Color(0xFF1A1206),
   });
 
   @override
@@ -2133,11 +2133,11 @@ class _QuickActionsSection extends StatelessWidget {
             width:  double.infinity,
             height: 56,
             decoration: BoxDecoration(
-              color:        const Color(0xFF7C3AED),
+              color:        const Color(0xFFF7931E),
               borderRadius: BorderRadius.circular(14),
               boxShadow: [
                 BoxShadow(
-                  color:      const Color(0xFF8B5CF6).withOpacity(0.35),
+                  color:      const Color(0xFFFFA53D).withOpacity(0.35),
                   blurRadius: 16,
                   offset:     const Offset(0, 8),
                 ),
@@ -2187,7 +2187,7 @@ class _QuickActionsSection extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.add,
-                    color: Color(0xFF7C3AED),
+                    color: Color(0xFFF7931E),
                     size:  14,
                   ),
                 ),
@@ -2248,13 +2248,13 @@ class _RecentInvoicesSection extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize:   13,
                       fontWeight: FontWeight.w600,
-                      color:      const Color(0xFF8B5CF6),
+                      color:      const Color(0xFFFFA53D),
                     ),
                   ),
                   const SizedBox(width: 4),
                   const Icon(
                     Icons.arrow_forward_rounded,
-                    color: Color(0xFF8B5CF6),
+                    color: Color(0xFFFFA53D),
                     size:  15,
                   ),
                 ],
@@ -2276,7 +2276,7 @@ class _RecentInvoicesSection extends StatelessWidget {
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    Color(0xFF7C3AED),
+                    Color(0xFFF7931E),
                   ),
                 ),
               ),
@@ -2344,7 +2344,7 @@ class _InvoiceRow extends StatelessWidget {
             ),
             child: const Icon(
               Icons.person_outline_rounded,
-              color: Color(0xFF150F24),
+              color: Color(0xFF1A1206),
               size:  22,
             ),
           ),
@@ -2396,7 +2396,7 @@ class _InvoiceRow extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: invoice.isPaid
-                      ? const Color(0xFF7C3AED).withOpacity(0.14)
+                      ? const Color(0xFFF7931E).withOpacity(0.14)
                       : const Color(0xFFFF4444).withOpacity(0.12),
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -2407,7 +2407,7 @@ class _InvoiceRow extends StatelessWidget {
                     fontWeight:    FontWeight.w700,
                     letterSpacing: 0.5,
                     color: invoice.isPaid
-                        ? const Color(0xFF8B5CF6)
+                        ? const Color(0xFFFFA53D)
                         : const Color(0xFFFF4444),
                   ),
                 ),
@@ -2479,7 +2479,7 @@ class _BottomNavBar extends StatelessWidget {
             Icon(
               isSelected ? item.activeIcon : item.inactiveIcon,
               color: isSelected
-                  ? const Color(0xFF7C3AED)
+                  ? const Color(0xFFF7931E)
                   : const Color(0xFF6B6B6B),
               size: 23,
             ),
@@ -2491,7 +2491,7 @@ class _BottomNavBar extends StatelessWidget {
                 fontWeight:    isSelected ? FontWeight.w700 : FontWeight.w600,
                 letterSpacing: 0.4,
                 color: isSelected
-                    ? const Color(0xFF7C3AED)
+                    ? const Color(0xFFF7931E)
                     : const Color(0xFF6B6B6B),
               ),
             ),

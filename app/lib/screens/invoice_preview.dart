@@ -1372,7 +1372,7 @@ class _ActionButtonsSheet extends StatelessWidget {
         ? Icons.price_check_rounded
         : Icons.account_balance_wallet_outlined;
     final udhaarColor = markedAsUdhaar
-        ? const Color(0xFF6D28D9)
+        ? const Color(0xFFD97A0B)
         : const Color(0xFFFF4444);
 
     return Container(

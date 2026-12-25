@@ -13,18 +13,18 @@ export default function Hero({ apkReady }: { apkReady: boolean }) {
 
       <div className="relative mx-auto max-w-6xl px-5 text-center">
         <p lang="ur" dir="rtl" style={d(0)} className="rise font-urdu text-2xl leading-loose text-tint">ہر حساب، ایک ہی جگہ</p>
-        <h1 className="mt-2 text-[clamp(2.7rem,9.4vw,7.5rem)] font-bold leading-[0.92] tracking-[-0.045em]">
-          <span className="line"><span style={d(0.05)}>Dukaan ka hisaab,</span></span>
-          <span className="line"><span style={d(0.18)}>ab jeb mein</span></span>
+        <h1 className="mt-2 text-[clamp(2.6rem,8.4vw,7rem)] font-bold leading-[0.92] tracking-[-0.045em]">
+          <span className="line"><span style={d(0.05)}>Dukaan ka har hisaab,</span></span>
+          <span className="line"><span style={d(0.18)}>ek hi app mein</span></span>
         </h1>
         <p style={d(0.35)} className="rise mx-auto mt-7 max-w-xl text-lg text-mute sm:text-xl">
-          Bill, udhaar khata, stock aur sales report. Poori app farzi data ke sath khud chala kar dekhein.
+          Billing, udhaar khata, stock aur sales reports, sab aap ke phone par. Demo data ke sath mukammal app khud azma kar dekhiye.
         </p>
         <div style={d(0.45)} className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href={apkReady ? site.apkUrl : "#download"} className={`${btn} bg-purple shadow-[0_0_50px_-8px_#7c3aed]`}>
-            {apkReady ? "Android app install karein" : "Android app ke baare mein"}
+          <a href={apkReady ? site.apkUrl : "#download"} className={`${btn} bg-accent text-night shadow-[0_0_50px_-8px_#f7931e]`}>
+            {apkReady ? "Android app download karein" : "Android app ki tafseel"}
           </a>
-          <a href="#app" className={`${btn} border border-white/20 hover:bg-white hover:text-night`}>Screens dekhein</a>
+          <a href="#app" className={`${btn} border border-white/20 hover:bg-white hover:text-night`}>App ki screens dekhiye</a>
         </div>
       </div>
 
@@ -39,10 +39,10 @@ export default function Hero({ apkReady }: { apkReady: boolean }) {
           <Phone><HomeScreen /></Phone>
         </div>
         <div className="float absolute left-[calc(50%-13rem)] top-44 z-20 hidden rounded-2xl bg-white px-5 py-3 text-night shadow-2xl sm:block">
-          <p className="text-xs text-night/60">Udhaar wasool</p><p className="font-display text-xl font-bold text-purple">+ PKR 4,200</p>
+          <p className="text-xs text-night/60">Udhaar wasool</p><p className="font-display text-xl font-bold text-[#9a5200]">+ PKR 4,200</p>
         </div>
-        <div className="float absolute right-[calc(50%-14rem)] top-80 z-20 hidden rounded-2xl bg-purple px-5 py-3 shadow-2xl [animation-delay:-3s] sm:block">
-          <p className="text-xs text-tint">Stock alert</p><p className="font-display text-xl font-bold">Cheeni: 3 bachay</p>
+        <div className="float absolute right-[calc(50%-14rem)] top-80 z-20 hidden rounded-2xl bg-accent px-5 py-3 shadow-2xl [animation-delay:-3s] sm:block text-night">
+          <p className="text-xs text-night/70">Stock alert</p><p className="font-display text-xl font-bold">Cheeni: 3 bachay</p>
         </div>
         <div className="absolute inset-x-0 bottom-0 z-30 h-40 bg-gradient-to-t from-night to-transparent" />
       </div>

@@ -55,7 +55,7 @@ extension _NotificationTypeVisuals on NotificationType {
       case NotificationType.invoicePaid:
         return const Color(0xFF00CC66);
       case NotificationType.general:
-        return const Color(0xFF7C3AED);
+        return const Color(0xFFF7931E);
     }
   }
 }
@@ -326,7 +326,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFFA78BFA),
+                color: const Color(0xFFFFB04D),
               ),
             ),
           ),

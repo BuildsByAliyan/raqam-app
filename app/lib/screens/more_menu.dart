@@ -78,8 +78,8 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
   //  1:1 (same hex values, same naming) so both screens always
   //  stay in sync if you tweak the brand color later.
   // ============================================================
-  static const Color _kAccent      = Color(0xFF7C3AED); // main brand lime
-  static const Color _kAccentDark  = Color(0xFF6D28D9); // deeper moss-green (gradients/shadows)
+  static const Color _kAccent      = Color(0xFFF7931E); // main brand lime
+  static const Color _kAccentDark  = Color(0xFFD97A0B); // deeper moss-green (gradients/shadows)
   static const Color _kDark        = Color(0xFF0F0F0F); // darkest surface / on-lime text
   static const Color _kDarkSurface = Color(0xFF1D1D1D); // icon chips / borders on dark cards
   static const Color _kDarkMuted   = Color(0xFF2E2E2E); // subtler dividers
@@ -261,7 +261,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
               'Item Add Karo',
               style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w700,
-                color:      Colors.white,
+                color:      _kDark,
               ),
             ),
           ),
@@ -371,7 +371,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: _kDark,
                     ),
                   ),
                 ),
@@ -661,7 +661,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 28,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFFA78BFA),
+                            color: const Color(0xFFFFB04D),
                           ),
                         ),
                       ),
@@ -739,7 +739,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.3,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                 ),
               ),
             ),
@@ -772,7 +772,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
             ),
           ],
         ),
-        child: Icon(icon, color: const Color(0xFFA78BFA), size: 20),
+        child: Icon(icon, color: const Color(0xFFFFB04D), size: 20),
       ),
     );
   }
@@ -1016,7 +1016,7 @@ class _BottomNavBar extends StatelessWidget {
             Icon(
               isSelected ? item.activeIcon : item.inactiveIcon,
               color: isSelected
-                  ? const Color(0xFF7C3AED)
+                  ? const Color(0xFFF7931E)
                   : const Color(0xFF6B6B6B),
               size: 23,
             ),
@@ -1028,7 +1028,7 @@ class _BottomNavBar extends StatelessWidget {
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                 letterSpacing: 0.4,
                 color: isSelected
-                    ? const Color(0xFF7C3AED)
+                    ? const Color(0xFFF7931E)
                     : const Color(0xFF6B6B6B),
               ),
             ),

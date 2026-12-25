@@ -67,7 +67,7 @@ import '../services/cloudinary_service.dart';
 // ─── Theme constants (top-level so helper widgets can share them) ────────────
 const Color _kBg        = Color(0xFF0F0F0F);
 const Color _kCard      = Color(0xFF2A2929);
-const Color _kAccent    = Color(0xFF7C3AED); // matches dashboard_home.dart's lime-green accent
+const Color _kAccent    = Color(0xFFF7931E); // matches dashboard_home.dart's lime-green accent
 const Color _kBorder    = Color(0xFF444342);
 const Color _kTextMuted = Color(0xFF8A8A8A);
 const Color _kTextDim   = Color(0xFF6B6B6B);
@@ -302,12 +302,12 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize:   14,
                                   fontWeight: FontWeight.w600,
-                                  color:      isSelected ? const Color(0xFFA78BFA) : Colors.white,
+                                  color:      isSelected ? const Color(0xFFFFB04D) : Colors.white,
                                 ),
                               ),
                             ),
                             if (isSelected)
-                              const Icon(Icons.check_circle_rounded, color: Color(0xFFA78BFA), size: 20),
+                              const Icon(Icons.check_circle_rounded, color: Color(0xFFFFB04D), size: 20),
                           ],
                         ),
                       ),
@@ -392,12 +392,12 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize:   14,
                                   fontWeight: FontWeight.w600,
-                                  color:      isSelected ? const Color(0xFFA78BFA) : Colors.white,
+                                  color:      isSelected ? const Color(0xFFFFB04D) : Colors.white,
                                 ),
                               ),
                             ),
                             if (isSelected)
-                              const Icon(Icons.check_circle_rounded, color: Color(0xFFA78BFA), size: 20),
+                              const Icon(Icons.check_circle_rounded, color: Color(0xFFFFB04D), size: 20),
                           ],
                         ),
                       ),
@@ -783,7 +783,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                 color:        const Color(0xFF2A2929),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.arrow_back_rounded, color: Color(0xFFA78BFA), size: 22),
+              child: const Icon(Icons.arrow_back_rounded, color: Color(0xFFFFB04D), size: 22),
             ),
           ),
           const SizedBox(width: 12),
@@ -803,7 +803,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
               fontSize:      14,
               fontWeight:    FontWeight.w800,
               letterSpacing: 2,
-              color:         const Color(0xFFA78BFA).withValues(alpha: 0.5),
+              color:         const Color(0xFFFFB04D).withValues(alpha: 0.5),
             ),
           ),
         ],
@@ -1162,7 +1162,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                   style: GoogleFonts.plusJakartaSans(
                     fontSize:   12,
                     fontWeight: FontWeight.w600,
-                    color:      const Color(0xFFA78BFA),
+                    color:      const Color(0xFFFFB04D),
                   ),
                 ),
               ),
@@ -1273,7 +1273,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                   borderRadius: BorderRadius.circular(12),
                   border:       Border.all(color: _kBorder),
                 ),
-                child: const Icon(Icons.qr_code_scanner_rounded, color: Color(0xFFA78BFA), size: 28),
+                child: const Icon(Icons.qr_code_scanner_rounded, color: Color(0xFFFFB04D), size: 28),
               ),
             ),
           ],
@@ -1290,7 +1290,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
         gradient: const LinearGradient(
           begin:  Alignment.topLeft,
           end:    Alignment.bottomRight,
-          colors: [Color(0xFF11042B), Color(0xFF0A0319)],
+          colors: [Color(0xFF2B1904), Color(0xFF190F03)],
         ),
         borderRadius: BorderRadius.circular(16),
         border:       Border.all(color: _kAccent.withValues(alpha: 0.2)),
@@ -1304,7 +1304,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
               color:        _kAccent.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.lightbulb_outline_rounded, color: Color(0xFFA78BFA), size: 22),
+            child: const Icon(Icons.lightbulb_outline_rounded, color: Color(0xFFFFB04D), size: 22),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -1317,7 +1317,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                     fontSize:      10,
                     fontWeight:    FontWeight.w800,
                     letterSpacing: 1,
-                    color:         const Color(0xFFA78BFA),
+                    color:         const Color(0xFFFFB04D),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -1355,7 +1355,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                       height: 22,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
-                        color:       Colors.white,
+                        color:       Color(0xFF0F0F0F),
                       ),
                     ),
                     if (_isUploadingPhoto) ...[
@@ -1366,7 +1366,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                           fontSize:      13,
                           fontWeight:    FontWeight.w800,
                           letterSpacing: 0.5,
-                          color:         Colors.white,
+                          color:         const Color(0xFF0F0F0F),
                         ),
                       ),
                     ],
@@ -1377,7 +1377,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                   children: [
                     Icon(
                       widget.isEditing ? Icons.edit_rounded : Icons.add_rounded,
-                      color: Colors.white,
+                      color: const Color(0xFF0F0F0F),
                       size:  22,
                     ),
                     const SizedBox(width: 10),
@@ -1387,7 +1387,7 @@ class _AddEditItemScreenState extends State<AddEditItemScreen>
                         fontSize:      16,
                         fontWeight:    FontWeight.w800,
                         letterSpacing: 1,
-                        color:         Colors.white,
+                        color:         const Color(0xFF0F0F0F),
                       ),
                     ),
                   ],
@@ -1442,7 +1442,7 @@ class _SectionCard extends StatelessWidget {
                   color:        _kAccent.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(icon, color: const Color(0xFFA78BFA), size: 16),
+                child: Icon(icon, color: const Color(0xFFFFB04D), size: 16),
               ),
               const SizedBox(width: 10),
               Text(

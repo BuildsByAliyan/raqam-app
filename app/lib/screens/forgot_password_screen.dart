@@ -96,8 +96,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   static const Color _kBg = Color(0xFF0F0F0F); // page bg — same as dashboard
   static const Color _kFieldBg = Color(0xFF1D1D1D); // dashboard's _kDarkSurface
   static const Color _kFieldBorder = Color(0x1EFFFFFF); // dashboard's _kBorder
-  static const Color _kAccent = Color(0xFF7C3AED); // dashboard's lime accent
-  static const Color _kAccentPressed = Color(0xFF6D28D9); // dashboard's _kAccentDark
+  static const Color _kAccent = Color(0xFFF7931E); // dashboard's lime accent
+  static const Color _kAccentPressed = Color(0xFFD97A0B); // dashboard's _kAccentDark
   static const Color _kTextPrimary = Color(0xFFF8F8F8); // dashboard's _kTextWhite
   static const Color _kSubtext = Color(0xFF9A9A9A); // dashboard's _kTextMuted
   static const Color _kErrorColor = Color(0xFFFF4D4D); // dashboard's _kRed
@@ -383,7 +383,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: const Icon(Icons.auto_awesome_rounded,
-                        color: Colors.white, size: 26),
+                        color: Color(0xFF14170D), size: 26),
                   ),
                   GestureDetector(
                     onTap: _step == 0 ? _onBackToLoginTap : _onStepBack,
@@ -488,7 +488,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFFA78BFA),
+                color: const Color(0xFFFFB04D),
               ),
             ),
           ),
@@ -984,7 +984,7 @@ class _PrimaryButtonState extends State<_PrimaryButton> {
                   height: 22,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
-                    color: Color(0xFF150F24),
+                    color: Color(0xFF1A1206),
                   ),
                 )
               : Text(
@@ -992,7 +992,7 @@ class _PrimaryButtonState extends State<_PrimaryButton> {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF150F24),
+                    color: const Color(0xFF1A1206),
                   ),
                 ),
         ),

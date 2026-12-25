@@ -456,19 +456,19 @@ class _StockListScreenState extends State<StockListScreen>
   static const Color _kCard        = Color(0xFFFFFFFF); // white content sheet
   static const Color _kDarkSurface = Color(0xFF1D1D1D); // icon-chip bg on dark header
   static const Color _kDarkMuted   = Color(0xFF2E2E2E);
-  static const Color _kAccent      = Color(0xFF7C3AED); // lime-green brand accent
-  static const Color _kAccentDark  = Color(0xFF6D28D9); // deeper lime (shadows)
+  static const Color _kAccent      = Color(0xFFF7931E); // lime-green brand accent
+  static const Color _kAccentDark  = Color(0xFFD97A0B); // deeper lime (shadows)
   static const Color _kBorderDark  = Color(0x1EFFFFFF); // translucent border on dark header
   static const Color _kBorderLight = Color(0x140F0F0F); // faint border on white sheet
   static const Color _kDivider     = Color(0xFFEFEFEF);
   static const Color _kSurfaceTint = Color(0xFFF6F6F6); // subtle grey fill on white (search bar etc.)
   static const Color _kTextWhite   = Color(0xFFF8F8F8);
-  static const Color _kTextDark    = Color(0xFF150F24); // primary text on white
+  static const Color _kTextDark    = Color(0xFF1A1206); // primary text on white
   static const Color _kTextMuted   = Color(0xFF9A9A9A); // secondary text (both surfaces)
   static const Color _kTextMutedOnLight = Color(0xFF8A8A8A);
   static const Color _kRed         = Color(0xFFFF4D4D);
   static const Color _kRedBg       = Color(0xFFFFF1F1);
-  static const Color _kOrange      = Color(0xFF8B5CF6);
+  static const Color _kOrange      = Color(0xFFFFA53D);
   static const Color _kNavBg       = Color(0xFF0F0F0F);
 
   // ============================================================
@@ -669,7 +669,7 @@ class _StockListScreenState extends State<StockListScreen>
                           child: Text(opt.label,
                               style: GoogleFonts.plusJakartaSans(
                                   fontSize: 12, fontWeight: FontWeight.w600,
-                                  color: selected ? Colors.white : _kTextMutedOnLight)),
+                                  color: selected ? _kTextDark : _kTextMutedOnLight)),
                         ),
                       );
                     }).toList(),
@@ -698,7 +698,7 @@ class _StockListScreenState extends State<StockListScreen>
                           child: Text(opt.label,
                               style: GoogleFonts.plusJakartaSans(
                                   fontSize: 12, fontWeight: FontWeight.w600,
-                                  color: selected ? Colors.white : _kTextMutedOnLight)),
+                                  color: selected ? _kTextDark : _kTextMutedOnLight)),
                         ),
                       );
                     }).toList(),
@@ -725,7 +725,7 @@ class _StockListScreenState extends State<StockListScreen>
                       child: Text('Apply',
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 14, fontWeight: FontWeight.w800,
-                              color: Colors.white)),
+                              color: const Color(0xFF14170D))),
                     ),
                   ),
                 ],
@@ -1034,7 +1034,7 @@ class _StockListScreenState extends State<StockListScreen>
               ),
               child: const Icon(
                 Icons.arrow_back_ios_new_rounded,
-                color: const Color(0xFFA78BFA),
+                color: const Color(0xFFFFB04D),
                 size:  16,
               ),
             ),
@@ -1047,7 +1047,7 @@ class _StockListScreenState extends State<StockListScreen>
                 fontSize:      20,
                 fontWeight:    FontWeight.w800,
                 letterSpacing: 1,
-                color:         const Color(0xFFA78BFA),
+                color:         const Color(0xFFFFB04D),
               ),
             ),
           ),
@@ -1071,7 +1071,7 @@ class _StockListScreenState extends State<StockListScreen>
                   const SizedBox(width: 8),
                   Icon(
                     Icons.tune_rounded,
-                    color: filterActive ? const Color(0xFFA78BFA) : _kTextMuted,
+                    color: filterActive ? const Color(0xFFFFB04D) : _kTextMuted,
                     size: 18,
                   ),
                   // Small dot indicating an active filter/sort is applied
@@ -1122,7 +1122,7 @@ class _StockListScreenState extends State<StockListScreen>
           style: GoogleFonts.plusJakartaSans(
             fontSize:   13,
             fontWeight: FontWeight.w700,
-            color:      const Color(0xFFA78BFA),
+            color:      const Color(0xFFFFB04D),
           ),
         ),
       );
@@ -1139,7 +1139,7 @@ class _SearchBar extends StatelessWidget {
 
   static const Color _kSurfaceTint = Color(0xFFF6F6F6);
   static const Color _kBorderLight = Color(0x140F0F0F);
-  static const Color _kTextDark    = Color(0xFF150F24);
+  static const Color _kTextDark    = Color(0xFF1A1206);
 
   @override
   Widget build(BuildContext context) {
@@ -1287,7 +1287,7 @@ class _InventoryHeader extends StatelessWidget {
               style: GoogleFonts.plusJakartaSans(
                 fontSize:   20,
                 fontWeight: FontWeight.w800,
-                color:      const Color(0xFF150F24),
+                color:      const Color(0xFF1A1206),
               ),
             ),
           ],
@@ -1334,18 +1334,18 @@ class _ViewToggleBtn extends StatelessWidget {
         height: 38,
         decoration: BoxDecoration(
           color: isActive
-              ? const Color(0xFF7C3AED)
+              ? const Color(0xFFF7931E)
               : const Color(0xFFF6F6F6),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isActive
-                ? const Color(0xFF7C3AED)
+                ? const Color(0xFFF7931E)
                 : const Color(0x140F0F0F),
           ),
           boxShadow: isActive
               ? [
                   BoxShadow(
-                    color: const Color(0xFF6D28D9).withOpacity(0.35),
+                    color: const Color(0xFFD97A0B).withOpacity(0.35),
                     blurRadius: 10,
                   ),
                 ]
@@ -1355,7 +1355,7 @@ class _ViewToggleBtn extends StatelessWidget {
           icon,
           size:  18,
           color: isActive
-              ? const Color(0xFF150F24)
+              ? const Color(0xFF1A1206)
               : const Color(0xFF9A9A9A),
         ),
       ),
@@ -1444,7 +1444,7 @@ class _StockListCard extends StatelessWidget {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize:   15,
                                   fontWeight: FontWeight.w700,
-                                  color:      const Color(0xFF150F24),
+                                  color:      const Color(0xFF1A1206),
                                 ),
                               ),
                             ),
@@ -1508,7 +1508,7 @@ class _StockListCard extends StatelessWidget {
                               fontWeight: FontWeight.w800,
                               color: isAlert
                                   ? const Color(0xFFFF4D4D)
-                                  : const Color(0xFF150F24),
+                                  : const Color(0xFF1A1206),
                             ),
                           ),
                         ],
@@ -1520,7 +1520,7 @@ class _StockListCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                           color: isAlert
                               ? const Color(0xFF9A9A9A)
-                              : const Color(0xFF6D28D9),
+                              : const Color(0xFFD97A0B),
                         ),
                       ),
                     ],
@@ -1560,13 +1560,13 @@ class _StockListCard extends StatelessWidget {
                               fontSize:      11,
                               fontWeight:    FontWeight.w800,
                               letterSpacing: 0.5,
-                              color:         const Color(0xFF6D28D9),
+                              color:         const Color(0xFFD97A0B),
                             ),
                           ),
                           const SizedBox(width: 4),
                           const Icon(
                             Icons.arrow_forward_rounded,
-                            color: Color(0xFF6D28D9),
+                            color: Color(0xFFD97A0B),
                             size:  14,
                           ),
                         ],
@@ -1690,7 +1690,7 @@ class _StockGridView extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize:   13,
                     fontWeight: FontWeight.w600,
-                    color:      const Color(0xFF150F24),
+                    color:      const Color(0xFF1A1206),
                   ),
                 ),
                 const Spacer(),
@@ -1704,7 +1704,7 @@ class _StockGridView extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                         color: isAlert
                             ? const Color(0xFFFF4D4D)
-                            : const Color(0xFF150F24),
+                            : const Color(0xFF1A1206),
                       ),
                     ),
                     Text(
@@ -1712,7 +1712,7 @@ class _StockGridView extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize:   11,
                         fontWeight: FontWeight.w600,
-                        color:      const Color(0xFF6D28D9),
+                        color:      const Color(0xFFD97A0B),
                       ),
                     ),
                   ],
@@ -1786,14 +1786,14 @@ class _FabButton extends StatelessWidget {
         height: 58,
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF9A6EF1), Color(0xFF621FE9)],
+            colors: [Color(0xFFF1B56E), Color(0xFFE98C1F)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color:        const Color(0xFF6D28D9).withOpacity(0.4),
+              color:        const Color(0xFFD97A0B).withOpacity(0.4),
               blurRadius:   16,
               spreadRadius: 1,
               offset: const Offset(0, 6),
@@ -1802,7 +1802,7 @@ class _FabButton extends StatelessWidget {
         ),
         child: const Icon(
           Icons.add_rounded,
-          color: Color(0xFF150F24),
+          color: Color(0xFF1A1206),
           size:  28,
         ),
       ),

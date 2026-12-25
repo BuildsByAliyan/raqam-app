@@ -4,7 +4,7 @@ import base64, pathlib
 
 HERE = pathlib.Path(__file__).parent
 FONTS = HERE.parents[1] / "website/node_modules/@fontsource-variable"
-P, N, S, G, M, T, L = "#7C3AED", "#0C1010", "#141414", "#222222", "#A0A09A", "#EDE5FF", "#A78BFA"
+P, N, S, G, M, T, L = "#F7931E", "#0C1010", "#141414", "#222222", "#A0A09A", "#FFEBD6", "#FFB04D"
 MARK = ["M0 0H200A100 100 0 0 1 300 100A100 100 0 0 1 200 200V100H0Z", "M0 200A100 100 0 0 1 100 100V300H0Z",
         "M100 200H300V300H200A100 100 0 0 1 100 200Z"]
 
@@ -43,12 +43,12 @@ def row(y, a, b, c, light=False, red=False):
 
 def home():
     s = r(0, 0, 280, 580, 36, "#0F0F0F") + mark(24, 50, 22, P) + t(56, 67, "ALIYAN STORE", 14, w=700)
-    s += r(16, 88, 248, 108, 22, P) + t(36, 115, "AAJ KI SALE", 10, T, 700) + t(36, 150, "PKR 12,540", 30, w=700)
-    s += r(36, 162, 130, 20, 10, "#00000055") + t(46, 176, "62% of daily target", 10, w=500)
+    s += r(16, 88, 248, 108, 22, P) + t(36, 115, "AAJ KI SALE", 10, N, 700) + t(36, 150, "PKR 12,540", 30, N, 700)
+    s += r(36, 162, 130, 20, 10, "#0C101022") + t(46, 176, "62% of daily target", 10, N, 600)
     for i, n in enumerate(["Udhaar", "Stock", "Barcode", "AI"]):
         x = 45 + i * 63
         s += f'<circle cx="{x}" cy="230" r="21" fill="#fff"/>' + t(x, 236, n[0], 16, N, 700, "middle") + t(x, 268, n, 10, "#ccc", 500, "middle")
-    s += r(0, 286, 280, 294, 30, "#F8F8F8") + r(16, 304, 248, 40, 20, P) + t(140, 329, "+ NAYA BILL BANAO", 13, w=700, a="middle")
+    s += r(0, 286, 280, 294, 30, "#F8F8F8") + r(16, 304, 248, 40, 20, P) + t(140, 329, "+ NAYA BILL BANAO", 13, N, 700, "middle")
     s += t(18, 370, "Recent invoices", 12, N, 700) + row(380, "Ahmed Raza", "INV-1012", "3,700", True) + row(438, "Bilal Traders", "INV-1011", "9,600", True)
     s += r(0, 510, 280, 70, 34, "#0F0F0F")
     for i, n in enumerate(["HOME", "INVOICE", "KHATA", "MORE"]):
@@ -57,7 +57,7 @@ def home():
 
 def khata():
     s = r(0, 0, 280, 580, 36, "#0F0F0F") + t(20, 70, "KHATA BOOK", 17, w=700)
-    s += r(16, 88, 248, 90, 22, P) + t(36, 116, "LENA BAAKI HAI", 10, T, 700) + t(36, 153, "PKR 11,660", 30, w=700)
+    s += r(16, 88, 248, 90, 22, P) + t(36, 116, "LENA BAAKI HAI", 10, N, 700) + t(36, 153, "PKR 11,660", 30, N, 700)
     s += row(196, "Kamran Sheikh", "4 din se", "4,200") + row(256, "Ahmed Raza", "21 din se", "6,500", red=True) + row(316, "Hira Fatima", "12 din se", "960")
     return s + r(16, 388, 248, 42, 21, "#25D366") + t(140, 414, "WhatsApp par yaad dilayein", 12, N, 700, "middle")
 
@@ -87,10 +87,10 @@ hero = ('<style>.pc{animation:pc 6s cubic-bezier(.2,.9,.2,1) infinite both}'
         + '<circle cx="900" cy="340" r="420" fill="url(#g)"/>'
         + t(600, 440, "RAQAM", 340, "#FFFFFF0D", 800, "middle", 'letter-spacing="-8"')
         + f'<g transform="translate(80 90) scale(.28)" fill="{P}">{pieces}</g>'
-        + anim("up", .4, t(76, 290, "Dukaan ka hisaab,", 68, w=800, extra='letter-spacing="-2"'))
-        + anim("up", .55, t(76, 362, "ab jeb mein", 68, w=800, extra='letter-spacing="-2"'))
+        + anim("up", .4, t(76, 290, "Dukaan ka har hisaab,", 62, w=800, extra='letter-spacing="-2"'))
+        + anim("up", .55, t(76, 362, "ek hi app mein", 62, w=800, extra='letter-spacing="-2"'))
         + anim("up", .75, t(80, 412, "Bill, udhaar khata, stock aur sales report", 24, M, 500))
-        + anim("up", .95, r(80, 450, 236, 54, 27, P) + t(198, 484, "Android demo app", 18, w=700, a="middle"))
+        + anim("up", .95, r(80, 450, 236, 54, 27, P) + t(198, 484, "Android demo app", 18, N, 700, "middle"))
         + phone(770, 70, home(), 1, 9))
 save("hero", 1200, 600, "RAQAM: dukaan ka hisaab, ab jeb mein", hero)
 
@@ -109,7 +109,7 @@ code = "".join(r(836 + i * 20, 470, [6, 14, 4, 10][i % 4], 80, 1, N) for i in ra
 scan = r(830, 466, 310, 4, 2, P, 'class="sc"')
 b = '<style>.sc{animation:sc 2.4s ease-in-out infinite alternate}@keyframes sc{to{transform:translateY(84px)}}</style>'
 b += tile(20, 20, 780, 330, N, "Sales analytics", "Din, hafte aur mahine ka muqabla", extra=bars)
-b += tile(820, 20, 360, 330, P, "PDF invoice", "Banayein, print ya share karein", sfg=T, delay=.1, extra=mark(1000, 180, 150, "#0C101055"))
+b += tile(820, 20, 360, 330, P, "PDF invoice", "Banayein, print ya share karein", N, "#3D2608", delay=.1, extra=mark(1000, 180, 150, "#0C101055"))
 b += tile(20, 370, 385, 210, "#fff", "Udhaar khata", "Grahak, supplier, kharcha", N, "#555", .2, t(52, 540, "PKR 11,660", 40, P, 800))
 b += tile(425, 370, 375, 210, S, "Live stock", "Kam aur khatam ki alert", delay=.3, extra=r(457, 500, 310, 14, 7, G) + r(457, 500, 230, 14, 7, P, 'class="bar"') + t(457, 545, "Cheeni 1kg: sirf 3 bachay", 16, L))
 b += tile(820, 370, 360, 210, "#fff", "Barcode scan", "Camera se item dhoondein", N, "#555", .4, code + scan)
@@ -122,15 +122,15 @@ w = ('<style>.go{animation:go 6s linear infinite}@keyframes go{to{transform:tran
      + r(150, 98, 900, 4, 2, "#474743") + '<g class="go">' + f'<circle cx="150" cy="100" r="34" fill="url(#g)"/><circle cx="150" cy="100" r="9" fill="{L}"/></g>')
 for i, (a, c) in enumerate(steps):
     x = 150 + i * 300
-    w += anim("up", i * .2, f'<circle cx="{x}" cy="100" r="30" fill="{P}"/>' + t(x, 109, i + 1, 24, w=800, a="middle")
+    w += anim("up", i * .2, f'<circle cx="{x}" cy="100" r="30" fill="{P}"/>' + t(x, 109, i + 1, 24, N, 800, "middle")
               + t(x, 178, a, 24, w=700, a="middle") + t(x, 210, c, 17, M, 500, "middle"))
 save("workflow", 1200, 250, "Website kholein, APK install karein, demo chalayein, rabta karein", w, S)
 
 # 5. Banner
 d = ('<style>.tk{animation:tk 18s linear infinite}@keyframes tk{to{transform:translateX(-600px)}}</style>'
      + mark(-60, -60, 300, "#0C101040") + mark(960, 90, 300, "#0C101040")
-     + anim("up", 0, t(600, 110, "Khud chala kar dekhein", 58, w=800, a="middle"))
-     + anim("up", .2, t(600, 156, "demo@raqam.test   |   raqam123", 24, T, 600, "middle"))
+     + anim("up", 0, t(600, 110, "Khud azma kar dekhiye", 58, N, 800, "middle"))
+     + anim("up", .2, t(600, 156, "demo@raqam.test   |   raqam123", 24, N, 600, "middle"))
      + r(0, 200, 1200, 70, 0, N) + '<g class="tk">'
      + "".join(t(i * 600, 245, "Bill  •  Udhaar  •  Stock  •  Barcode  •  Reports", 24, w=700) for i in range(4)) + "</g>")
 save("download", 1200, 270, "Demo app download karein. Login demo@raqam.test, password raqam123", d, P)

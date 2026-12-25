@@ -73,7 +73,7 @@ class AppConstants {
 
 class AppTheme {
   // Primary Colors
-  static const Color primaryColor = Color(0xFF7C3AED);
+  static const Color primaryColor = Color(0xFFF7931E);
   static const Color backgroundColor = Color(0xFF0A0A0A);
   static const Color surfaceColor = Color(0xFF1A1A1A);
   static const Color borderColor = Color(0xFF2A2A2A);
@@ -473,7 +473,7 @@ class NotFoundScreen extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
-                      color: Colors.white,
+                      color: Colors.black,
                     ),
                   ),
                 ),

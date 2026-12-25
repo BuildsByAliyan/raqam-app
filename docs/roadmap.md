@@ -8,6 +8,6 @@
 ## v2
 
 - Website: logo reveal intro, smooth scroll, scroll showcase, naye sections
-- App: purani app ki poori UI purple theme mein, data phone par (farzi)
+- App: purani app ki poori UI orange theme mein, data phone par (farzi)
 - README: animated SVG (`brand/readme/make.py`)
 - Baaki: WhatsApp number (`website/src/config/site.ts`)

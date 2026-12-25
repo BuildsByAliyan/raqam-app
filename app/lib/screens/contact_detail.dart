@@ -38,7 +38,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
   // ============================================================
   static const Color _kBg        = Color(0xFF0A0A0A);
   static const Color _kCard      = Color(0xFF1A1A1A);
-  static const Color _kAccent    = Color(0xFF7C3AED);
+  static const Color _kAccent    = Color(0xFFF7931E);
   static const Color _kBorder    = Color(0xFF2A2A2A);
   static const Color _kTextMuted = Color(0xFFAAAAAA);
   static const Color _kTextDim   = Color(0xFF666666);
@@ -381,7 +381,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
                 color: _kAccent.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, color: const Color(0xFFA78BFA), size: 24),
+              child: Icon(icon, color: const Color(0xFFFFB04D), size: 24),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -546,14 +546,14 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
                               child: CircularProgressIndicator(
                                 strokeWidth: 2.4,
                                 valueColor:
-                                    AlwaysStoppedAnimation<Color>(Colors.white),
+                                    AlwaysStoppedAnimation<Color>(Colors.black),
                               ),
                             )
                           : Text(
                               'Save Karein',
                               style: GoogleFonts.plusJakartaSans(
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: Colors.black,
                               ),
                             ),
                     ),
@@ -731,7 +731,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
               ),
               child: const Icon(
                 Icons.arrow_back_rounded,
-                color: Color(0xFF7C3AED),
+                color: Color(0xFFF7931E),
                 size: 22,
               ),
             ),
@@ -748,7 +748,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
               ),
               child: const Icon(
                 Icons.edit_rounded,
-                color: Color(0xFF7C3AED),
+                color: Color(0xFFF7931E),
                 size: 22,
               ),
             ),
@@ -783,7 +783,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 32,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                 ),
               ),
             ),
@@ -1181,7 +1181,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
               ),
               child: const Icon(
                 Icons.receipt_long_rounded,
-                color: const Color(0xFFA78BFA),
+                color: const Color(0xFFFFB04D),
                 size: 24,
               ),
             ),
@@ -1293,7 +1293,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
             ),
             child: const Icon(
               Icons.bookmark_rounded,
-              color: const Color(0xFFA78BFA),
+              color: const Color(0xFFFFB04D),
               size: 24,
             ),
           ),
@@ -1391,7 +1391,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen>
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                 ),
               ),
             ],

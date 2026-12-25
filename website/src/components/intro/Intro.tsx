@@ -22,7 +22,7 @@ export default function Intro() {
               </g>
             </mask>
           </defs>
-          <rect x="-3000" y="-3000" width="6300" height="6300" fill="#7c3aed" mask="url(#cut)" />
+          <rect x="-3000" y="-3000" width="6300" height="6300" fill="#f7931e" mask="url(#cut)" />
           <g transform="translate(90 90) scale(.4)" fill="#fff">
             {pieces.map((d) => <path key={d} d={d} className="intro-piece" />)}
           </g>

@@ -26,9 +26,9 @@ class OnboardingScreen extends StatelessWidget {
   // ============================================================
   static const Color _kBg        = Color(0xFF0F0F0F); // page background
   static const Color _kSurface   = Color(0xFF1D1D1D); // inactive bars / chips
-  static const Color _kAccent    = Color(0xFF7C3AED); // signature lime
-  static const Color _kAccentDk  = Color(0xFF6D28D9); // deeper moss shade
-  static const Color _kInk       = Color(0xFF150F24); // near-black "on-lime" text
+  static const Color _kAccent    = Color(0xFFF7931E); // signature lime
+  static const Color _kAccentDk  = Color(0xFFD97A0B); // deeper moss shade
+  static const Color _kInk       = Color(0xFF1A1206); // near-black "on-lime" text
   static const Color _kTextMuted = Color(0xFF9A9A9A); // muted subtext
 
   @override
@@ -97,7 +97,7 @@ class OnboardingScreen extends StatelessWidget {
                                 TextSpan(text: 'Digital Ledger for '),
                                 TextSpan(
                                   text: 'Digital Shopkeepers',
-                                  style: TextStyle(color: const Color(0xFFA78BFA)),
+                                  style: TextStyle(color: const Color(0xFFFFB04D)),
                                 ),
                               ],
                             ),
@@ -180,10 +180,10 @@ class _AsteriskMark extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Icon(Icons.add_rounded, size: 38, color: const Color(0xFF7C3AED)),
+          Icon(Icons.add_rounded, size: 38, color: const Color(0xFFF7931E)),
           Transform.rotate(
             angle: 0.785398, // 45°
-            child: const Icon(Icons.add_rounded, size: 38, color: Color(0xFF7C3AED)),
+            child: const Icon(Icons.add_rounded, size: 38, color: Color(0xFFF7931E)),
           ),
         ],
       ),
@@ -218,7 +218,7 @@ class _DecorativeToggle extends StatelessWidget {
               width:  _kCircleSize,
               height: _kCircleSize,
               decoration: const BoxDecoration(
-                color: Color(0xFF7C3AED),
+                color: Color(0xFFF7931E),
                 shape: BoxShape.circle,
               ),
             ),
@@ -232,7 +232,7 @@ class _DecorativeToggle extends StatelessWidget {
               height: _kCircleSize,
               decoration: BoxDecoration(
                 shape:  BoxShape.circle,
-                border: Border.all(color: const Color(0xFF7C3AED), width: 5),
+                border: Border.all(color: const Color(0xFFF7931E), width: 5),
               ),
             ),
           ),
@@ -314,7 +314,7 @@ class _BarChartIllustrationState extends State<_BarChartIllustration>
                     child: Container(
                       decoration: BoxDecoration(
                         color: isHighlight
-                            ? const Color(0xFF7C3AED)
+                            ? const Color(0xFFF7931E)
                             : const Color(0xFF1D1D1D),
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(18),
@@ -327,7 +327,7 @@ class _BarChartIllustrationState extends State<_BarChartIllustration>
                                 padding: const EdgeInsets.only(top: 14),
                                 child: Icon(
                                   Icons.north_east_rounded,
-                                  color: const Color(0xFF150F24),
+                                  color: const Color(0xFF1A1206),
                                   size:  26,
                                 ),
                               ),
@@ -359,13 +359,13 @@ class _PillButton extends StatelessWidget {
       child: InkWell(
         onTap:         onTap,
         borderRadius:  BorderRadius.circular(18),
-        splashColor:   const Color(0xFF6D28D9).withOpacity(0.35),
-        highlightColor: const Color(0xFF6D28D9).withOpacity(0.2),
+        splashColor:   const Color(0xFFD97A0B).withOpacity(0.35),
+        highlightColor: const Color(0xFFD97A0B).withOpacity(0.2),
         child: Container(
           height: 58,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color:        const Color(0xFF7C3AED),
+            color:        const Color(0xFFF7931E),
             borderRadius: BorderRadius.circular(18),
           ),
           child: Text(
@@ -373,7 +373,7 @@ class _PillButton extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize:   16,
               fontWeight: FontWeight.w800,
-              color:      const Color(0xFF150F24),
+              color:      const Color(0xFF1A1206),
             ),
           ),
         ),
@@ -396,7 +396,7 @@ class _SquareIconButton extends StatelessWidget {
       child: InkWell(
         onTap:        onTap,
         borderRadius: BorderRadius.circular(18),
-        splashColor:  const Color(0xFF7C3AED).withOpacity(0.15),
+        splashColor:  const Color(0xFFF7931E).withOpacity(0.15),
         child: Container(
           width:  58,
           height: 58,
@@ -405,7 +405,7 @@ class _SquareIconButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             border:       Border.all(color: const Color(0x1EFFFFFF)),
           ),
-          child: Icon(icon, color: const Color(0xFF7C3AED), size: 24),
+          child: Icon(icon, color: const Color(0xFFF7931E), size: 24),
         ),
       ),
     );

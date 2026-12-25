@@ -1,8 +1,8 @@
-<a href="https://github.com/BuildsByAliyan/raqam-app/releases/latest"><img src="brand/readme/hero.svg" width="100%" alt="RAQAM: dukaan ka hisaab, ab jeb mein"></a>
+<a href="https://github.com/BuildsByAliyan/raqam-app/releases/latest"><img src="brand/readme/hero.svg" width="100%" alt="RAQAM: dukaan ka har hisaab, ek hi app mein"></a>
 
 <p align="center">
-  <a href="https://github.com/BuildsByAliyan/raqam-app/releases/latest/download/raqam-demo.apk"><img src="https://img.shields.io/badge/Download-Android%20APK-7C3AED?style=for-the-badge&logo=android&logoColor=white" alt="APK download"></a>
-  <img src="https://img.shields.io/badge/Flutter-0C1010?style=for-the-badge&logo=flutter&logoColor=A78BFA" alt="Flutter">
+  <a href="https://github.com/BuildsByAliyan/raqam-app/releases/latest/download/raqam-demo.apk"><img src="https://img.shields.io/badge/Download-Android%20APK-F7931E?style=for-the-badge&logo=android&logoColor=white" alt="APK download"></a>
+  <img src="https://img.shields.io/badge/Flutter-0C1010?style=for-the-badge&logo=flutter&logoColor=FFB04D" alt="Flutter">
   <img src="https://img.shields.io/badge/Next.js-0C1010?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
 </p>
 

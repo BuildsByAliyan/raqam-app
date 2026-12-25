@@ -54,5 +54,5 @@ export default function Motion() {
     };
   }, [path]);
 
-  return <div data-progress className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-lilac" />;
+  return <div data-progress className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-warm" />;
 }

@@ -69,7 +69,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
   // ============================================================
   static const Color _kBg         = Color(0xFF0A0A0A);
   static const Color _kCard       = Color(0xFF1A1A1A);
-  static const Color _kAccent     = Color(0xFF7C3AED);
+  static const Color _kAccent     = Color(0xFFF7931E);
   static const Color _kBorder     = Color(0xFF2A2A2A);
   static const Color _kTextWhite  = Color(0xFFFFFFFF);
   static const Color _kTextMuted  = Color(0xFFAAAAAA);
@@ -414,7 +414,7 @@ class _BackgroundGlow extends StatelessWidget {
               width:  size.width * 0.5,
               height: size.width * 0.5,
               decoration: BoxDecoration(
-                color:  const Color(0xFF7C3AED).withOpacity(0.04),
+                color:  const Color(0xFFF7931E).withOpacity(0.04),
                 shape: BoxShape.circle,
               ),
             ),
@@ -440,7 +440,7 @@ class _TopBar extends StatelessWidget {
             onPressed: onBack,
             icon: const Icon(
               Icons.arrow_back_rounded,
-              color: Color(0xFF7C3AED),
+              color: Color(0xFFF7931E),
               size:  24,
             ),
           ),
@@ -494,7 +494,7 @@ class _HeadingSection extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize:   14,
               fontWeight: FontWeight.w600,
-              color:      const Color(0xFF7C3AED),
+              color:      const Color(0xFFF7931E),
             ),
           ),
         ),
@@ -533,7 +533,7 @@ class _OtpSlots extends StatelessWidget {
 
   static const Color _kCard   = Color(0xFF1A1A1A);
   static const Color _kBorder = Color(0xFF2A2A2A);
-  static const Color _kAccent = Color(0xFF7C3AED);
+  static const Color _kAccent = Color(0xFFF7931E);
   static const Color _kError  = Color(0xFFFF4444);
 
   @override
@@ -793,7 +793,7 @@ class _VerifyButtonState extends State<_VerifyButton>
               height: 56,
               decoration: BoxDecoration(
                 color: isEnabled
-                    ? const Color(0xFF7C3AED)
+                    ? const Color(0xFFF7931E)
                     : const Color(0xFF1A1A1A),
                 borderRadius: BorderRadius.circular(14),
                 border: isEnabled
@@ -802,7 +802,7 @@ class _VerifyButtonState extends State<_VerifyButton>
                 boxShadow: isEnabled
                     ? [
                         BoxShadow(
-                          color: const Color(0xFF7C3AED)
+                          color: const Color(0xFFF7931E)
                               .withOpacity(_glow.value),
                           blurRadius:  24,
                           spreadRadius: 1,
@@ -924,7 +924,7 @@ class _ResendSection extends StatelessWidget {
                   fontSize:   13,
                   fontWeight: FontWeight.w700,
                   color: resendEnabled
-                      ? const Color(0xFF7C3AED)
+                      ? const Color(0xFFF7931E)
                       : const Color(0xFF444444),
                 ),
               ),
@@ -958,7 +958,7 @@ class _BottomWatermark extends StatelessWidget {
         fontSize:      32,
         fontWeight:    FontWeight.w900,
         letterSpacing: 6,
-        color:         const Color(0xFF7C3AED).withOpacity(0.08),
+        color:         const Color(0xFFF7931E).withOpacity(0.08),
       ),
     );
   }

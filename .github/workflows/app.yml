@@ -26,7 +26,10 @@ jobs:
           channel: stable
           flutter-version: "3.38.4"
       - name: Android folder banayein
-        run: flutter create --platforms=android --project-name raqam --org com.buildsbyaliyan .
+        run: |
+          flutter create --platforms=android --project-name raqam --org com.buildsbyaliyan .
+          # flutter create ki apni sample test "MyApp" dhoondti hai, woh hamari nahi.
+          rm -f test/widget_test.dart
       - name: Naam aur icon lagayein
         run: |
           sed -i 's/android:label="raqam"/android:label="RAQAM"/' android/app/src/main/AndroidManifest.xml
@@ -34,9 +37,31 @@ jobs:
           sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA"/>\n    <application|' android/app/src/main/AndroidManifest.xml
           cp -r android_icons/. android/app/src/main/res/
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
-      - run: flutter test
-      - run: flutter build apk --release --build-number=${{ github.run_number }}
+      # Errors run ke Summary page par bhi nazar aate hain.
+      - name: Code check
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos --no-fatal-warnings > check.log 2>&1
+          code=$?
+          cat check.log
+          grep -E '^ *error ' check.log | head -10 | sed 's/^ *error/::error::/'
+          exit $code
+      - name: Test
+        run: |
+          set +e
+          flutter test > test.log 2>&1
+          code=$?
+          cat test.log
+          [ $code -ne 0 ] && grep -m10 -E 'Error|Expected|Actual|Exception' test.log | sed 's/^/::error::/'
+          exit $code
+      - name: APK build
+        run: |
+          set +e
+          flutter build apk --release --build-number=${{ github.run_number }} > build.log 2>&1
+          code=$?
+          cat build.log
+          [ $code -ne 0 ] && grep -m10 -E '^e:|Error:|What went wrong|error:' build.log | sed 's/^/::error::/'
+          exit $code
       - name: Apni key se sign karein
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

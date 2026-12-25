@@ -565,8 +565,8 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
   static const Color _kBg         = Color(0xFFFFFFFF);
   static const Color _kCard       = Color(0xFFFFFFFF);
   static const Color _kDark       = Color(0xFF0F0F0F);
-  static const Color _kAccent     = Color(0xFF7C3AED);
-  static const Color _kAccentDark = Color(0xFF6D28D9);
+  static const Color _kAccent     = Color(0xFFF7931E);
+  static const Color _kAccentDark = Color(0xFFD97A0B);
   static const Color _kBorder     = Color(0x140F0F0F);
   static const Color _kTextDark   = Color(0xFF0F0F0F);
   static const Color _kTextMuted  = Color(0xFF8A8A8A);
@@ -966,7 +966,7 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
               TextSelectionTheme(
                 data: const TextSelectionThemeData(
                   cursorColor: _kAccentDark,
-                  selectionColor: Color(0x336D28D9),
+                  selectionColor: Color(0x33D97A0B),
                   selectionHandleColor: _kAccentDark,
                 ),
                 child: TextField(
@@ -1040,7 +1040,7 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
                       ),
                       child: Text('Save Karein',
                           style: GoogleFonts.plusJakartaSans(
-                              color: Colors.white, fontWeight: FontWeight.w700)),
+                              color: _kTextDark, fontWeight: FontWeight.w700)),
                     ),
                   ),
                 ],
@@ -1338,7 +1338,7 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFFA78BFA),
+                              color: const Color(0xFFFFB04D),
                             ),
                           ),
                         ),
@@ -1411,12 +1411,12 @@ class _CustomerSearchField extends StatelessWidget {
   static const Color _kBorder = Color(0x140F0F0F);
   static const Color _kTextDark = Color(0xFF0F0F0F);
   static const Color _kTextMuted = Color(0xFF8A8A8A);
-  static const Color _kAccent = Color(0xFF7C3AED);
+  static const Color _kAccent = Color(0xFFF7931E);
   // Cursor/selection color is set explicitly (with a TextSelectionTheme
   // wrapper for the selection handles) on every TextField in this file so
   // it uses this exact deeper-lime shade — matching the rest of the app's
   // theme — instead of Flutter's default TextField accent.
-  static const Color _kAccentDark = Color(0xFF6D28D9);
+  static const Color _kAccentDark = Color(0xFFD97A0B);
 
   @override
   Widget build(BuildContext context) {
@@ -1433,7 +1433,7 @@ class _CustomerSearchField extends StatelessWidget {
           child: TextSelectionTheme(
             data: const TextSelectionThemeData(
               cursorColor: _kAccentDark,
-              selectionColor: Color(0x336D28D9),
+              selectionColor: Color(0x33D97A0B),
               selectionHandleColor: _kAccentDark,
             ),
             child: TextField(
@@ -1487,7 +1487,7 @@ class _CustomerSearchField extends StatelessWidget {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF6D28D9),
+                                  color: const Color(0xFFD97A0B),
                                 ),
                               ),
                             ),
@@ -1571,7 +1571,7 @@ class _SelectedCustomerCard extends StatelessWidget {
 
   static const Color _kBorder = Color(0x140F0F0F);
   static const Color _kDark = Color(0xFF0F0F0F);
-  static const Color _kAccent = Color(0xFF7C3AED);
+  static const Color _kAccent = Color(0xFFF7931E);
   static const Color _kTextDark = Color(0xFF0F0F0F);
   static const Color _kTextMuted = Color(0xFF8A8A8A);
 
@@ -1601,7 +1601,7 @@ class _SelectedCustomerCard extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                 ),
               ),
             ),
@@ -1674,7 +1674,7 @@ class _ItemsSectionHeader extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFF6D28D9),
+              color: const Color(0xFFD97A0B),
             ),
           ),
       ],
@@ -1698,7 +1698,7 @@ class _ItemCard extends StatelessWidget {
 
   static const Color _kBorder = Color(0x140F0F0F);
   static const Color _kDark = Color(0xFF0F0F0F);
-  static const Color _kAccent = Color(0xFF7C3AED);
+  static const Color _kAccent = Color(0xFFF7931E);
   static const Color _kTextDark = Color(0xFF0F0F0F);
   static const Color _kTextMuted = Color(0xFF8A8A8A);
   static const Color _kRed = Color(0xFFFF4444);
@@ -1728,7 +1728,7 @@ class _ItemCard extends StatelessWidget {
                 ),
                 child: const Icon(
                   Icons.inventory_2_outlined,
-                  color: const Color(0xFFA78BFA),
+                  color: const Color(0xFFFFB04D),
                   size: 20,
                 ),
               ),
@@ -1754,7 +1754,7 @@ class _ItemCard extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF6D28D9),
+                        color: const Color(0xFFD97A0B),
                       ),
                     ),
                   ],
@@ -1832,7 +1832,7 @@ class _ItemCard extends StatelessWidget {
                       ),
                       child: const Icon(
                         Icons.add_rounded,
-                        color: Colors.white,
+                        color: _kDark,
                         size: 18,
                       ),
                     ),
@@ -1872,12 +1872,12 @@ class _AddItemButton extends StatelessWidget {
                 width: 22,
                 height: 22,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF7C3AED),
+                  color: Color(0xFFF7931E),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.add_rounded,
-                  color: Colors.white,
+                  color: Color(0xFF0F0F0F),
                   size: 14,
                 ),
               ),
@@ -1888,7 +1888,7 @@ class _AddItemButton extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.5,
-                  color: const Color(0xFF6D28D9),
+                  color: const Color(0xFFD97A0B),
                 ),
               ),
             ],
@@ -2045,12 +2045,12 @@ class _ToggleRow extends StatelessWidget {
                               subLabel!,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 11,
-                                color: const Color(0xFF6D28D9),
+                                color: const Color(0xFFD97A0B),
                               ),
                             ),
                             const SizedBox(width: 4),
                             const Icon(Icons.edit_rounded,
-                                size: 12, color: Color(0xFF6D28D9)),
+                                size: 12, color: Color(0xFFD97A0B)),
                           ],
                         ),
                       ),
@@ -2067,12 +2067,12 @@ class _ToggleRow extends StatelessWidget {
                   padding: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
                     color: enabled
-                        ? const Color(0xFF7C3AED).withOpacity(0.3)
+                        ? const Color(0xFFF7931E).withOpacity(0.3)
                         : const Color(0xFFEDEDED),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: enabled
-                          ? const Color(0xFF7C3AED)
+                          ? const Color(0xFFF7931E)
                           : const Color(0xFFD9D9D9),
                     ),
                   ),
@@ -2085,7 +2085,7 @@ class _ToggleRow extends StatelessWidget {
                       height: 20,
                       decoration: BoxDecoration(
                         color: enabled
-                            ? const Color(0xFF6D28D9)
+                            ? const Color(0xFFD97A0B)
                             : const Color(0xFFBFBFBF),
                         shape: BoxShape.circle,
                       ),
@@ -2194,7 +2194,7 @@ class _BottomSummary extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 22,
                       fontWeight: FontWeight.w900,
-                      color: const Color(0xFF6D28D9),
+                      color: const Color(0xFFD97A0B),
                     ),
                   ),
                 ],
@@ -2211,8 +2211,8 @@ class _BottomSummary extends StatelessWidget {
                   height: 56,
                   decoration: BoxDecoration(
                     color: isCreating
-                        ? const Color(0xFF7C3AED).withOpacity(0.7)
-                        : const Color(0xFF7C3AED),
+                        ? const Color(0xFFF7931E).withOpacity(0.7)
+                        : const Color(0xFFF7931E),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Center(
@@ -2384,15 +2384,15 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF7C3AED).withOpacity(0.14),
+                        color: const Color(0xFFF7931E).withOpacity(0.14),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFF7C3AED).withOpacity(0.6)),
+                        border: Border.all(color: const Color(0xFFF7931E).withOpacity(0.6)),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           const Icon(Icons.qr_code_scanner_rounded,
-                              color: Color(0xFF6D28D9), size: 20),
+                              color: Color(0xFFD97A0B), size: 20),
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
@@ -2401,7 +2401,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF6D28D9),
+                                color: const Color(0xFFD97A0B),
                               ),
                             ),
                           ),
@@ -2536,7 +2536,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                                     color: isOut
                                         ? const Color(0xFFCC3333)
                                         : product.isLowStock
-                                            ? const Color(0xFF6D28D9)
+                                            ? const Color(0xFFD97A0B)
                                             : const Color(0xFF8A8A8A),
                                   ),
                                 ),
@@ -2549,7 +2549,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xFF6D28D9),
+                              color: const Color(0xFFD97A0B),
                             ),
                           ),
                         ],
@@ -2582,7 +2582,7 @@ class _ManualAddItemDialogState extends State<_ManualAddItemDialog> {
   final _priceCtrl = TextEditingController();
   String? _error;
 
-  static const Color _kAccent = Color(0xFF7C3AED);
+  static const Color _kAccent = Color(0xFFF7931E);
   static const Color _kBorder = Color(0x140F0F0F);
   static const Color _kTextDark = Color(0xFF0F0F0F);
   static const Color _kTextMuted = Color(0xFF8A8A8A);
@@ -2687,7 +2687,7 @@ class _ManualAddItemDialogState extends State<_ManualAddItemDialog> {
                     ),
                     child: Text('Add Karein',
                         style: GoogleFonts.plusJakartaSans(
-                            color: Colors.white, fontWeight: FontWeight.w700)),
+                            color: _kTextDark, fontWeight: FontWeight.w700)),
                   ),
                 ),
               ],
@@ -2702,14 +2702,14 @@ class _ManualAddItemDialogState extends State<_ManualAddItemDialog> {
       TextEditingController ctrl, String hint, TextInputType type) {
     return TextSelectionTheme(
       data: const TextSelectionThemeData(
-        cursorColor: Color(0xFF6D28D9),
-        selectionColor: Color(0x336D28D9),
-        selectionHandleColor: Color(0xFF6D28D9),
+        cursorColor: Color(0xFFD97A0B),
+        selectionColor: Color(0x33D97A0B),
+        selectionHandleColor: Color(0xFFD97A0B),
       ),
       child: TextField(
         controller: ctrl,
         keyboardType: type,
-        cursorColor: const Color(0xFF6D28D9),
+        cursorColor: const Color(0xFFD97A0B),
         style: GoogleFonts.plusJakartaSans(fontSize: 13, color: _kTextDark),
         decoration: InputDecoration(
           hintText: hint,
@@ -2766,8 +2766,8 @@ class _AddCustomerSheetState extends State<_AddCustomerSheet> {
   final TextEditingController _phoneCtrl = TextEditingController();
   String? _error;
 
-  static const Color _kAccent = Color(0xFF7C3AED);
-  static const Color _kAccentDark = Color(0xFF6D28D9);
+  static const Color _kAccent = Color(0xFFF7931E);
+  static const Color _kAccentDark = Color(0xFFD97A0B);
   static const Color _kBorder = Color(0x140F0F0F);
   static const Color _kTextDark = Color(0xFF0F0F0F);
   static const Color _kTextMuted = Color(0xFF8A8A8A);
@@ -2881,7 +2881,7 @@ class _AddCustomerSheetState extends State<_AddCustomerSheet> {
                     ),
                     child: Text('Add Karein',
                         style: GoogleFonts.plusJakartaSans(
-                            color: Colors.white, fontWeight: FontWeight.w700)),
+                            color: _kTextDark, fontWeight: FontWeight.w700)),
                   ),
                 ),
               ],
@@ -2897,7 +2897,7 @@ class _AddCustomerSheetState extends State<_AddCustomerSheet> {
     return TextSelectionTheme(
       data: const TextSelectionThemeData(
         cursorColor: _kAccentDark,
-        selectionColor: Color(0x336D28D9),
+        selectionColor: Color(0x33D97A0B),
         selectionHandleColor: _kAccentDark,
       ),
       child: TextField(

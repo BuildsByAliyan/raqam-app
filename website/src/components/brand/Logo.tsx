@@ -11,7 +11,7 @@ export function LogoMark({ className = "" }: { className?: string }) {
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark className="size-7 text-purple" />
+      <LogoMark className="size-7 text-accent" />
       <span className="font-display text-xl font-bold">RAQAM</span>
     </span>
   );

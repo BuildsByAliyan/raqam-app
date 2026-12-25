@@ -69,12 +69,12 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   // ============================================================
   //  THEME CONSTANTS
   // ============================================================
-  static const Color _kAccent     = Color(0xFF7C3AED); // lime-green brand accent
-  static const Color _kAccentDark = Color(0xFF6D28D9); // deeper lime (shadows)
+  static const Color _kAccent     = Color(0xFFF7931E); // lime-green brand accent
+  static const Color _kAccentDark = Color(0xFFD97A0B); // deeper lime (shadows)
   // Sampled directly from welcome_bg_explore.png so the letterbox /
   // fallback background is an exact match, no visible seam.
   static const Color _kCream      = Color(0xFFFCF3DF);
-  static const Color _kTextDark   = Color(0xFF150F24); // primary text on cream
+  static const Color _kTextDark   = Color(0xFF1A1206); // primary text on cream
   static const Color _kTextMuted  = Color(0xFF6E6B5E); // secondary text on cream
   static const Color _kDots       = Color(0xFF000000); // slide dots — now black
 
@@ -345,7 +345,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                                       onPressed: _goToSignUp,
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: _kAccent,
-                                        foregroundColor: Colors.white,
+                                        foregroundColor: _kTextDark,
                                         padding: const EdgeInsets.symmetric(
                                             vertical: 16),
                                         minimumSize:
@@ -361,7 +361,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                                         style: GoogleFonts.plusJakartaSans(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w800,
-                                          color: Colors.white,
+                                          color: _kTextDark,
                                         ),
                                       ),
                                     ),

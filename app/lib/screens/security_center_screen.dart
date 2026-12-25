@@ -76,11 +76,11 @@ class _SecurityCenterScreenState extends State<SecurityCenterScreen> {
   static const Color _kBg = Color(0xFF0F0F0F);
   static const Color _kFieldBg = Color(0xFF1D1D1D);
   static const Color _kFieldBorder = Color(0x1EFFFFFF);
-  static const Color _kAccent = Color(0xFF7C3AED);
-  static const Color _kAccentPressed = Color(0xFF6D28D9);
+  static const Color _kAccent = Color(0xFFF7931E);
+  static const Color _kAccentPressed = Color(0xFFD97A0B);
   static const Color _kTextPrimary = Color(0xFFF8F8F8);
   static const Color _kSubtext = Color(0xFF9A9A9A);
-  static const Color _kTextOnAccent = Color(0xFF150F24);
+  static const Color _kTextOnAccent = Color(0xFF1A1206);
   static const Color _kErrorColor = Color(0xFFFF4D4D);
 
   late bool _twoFactorEnabled;
@@ -271,7 +271,7 @@ class _SecurityCenterScreenState extends State<SecurityCenterScreen> {
                         color: _kAccent.withOpacity(0.14),
                         borderRadius: BorderRadius.circular(11),
                       ),
-                      child: Icon(icon, color: const Color(0xFFA78BFA), size: 19),
+                      child: Icon(icon, color: const Color(0xFFFFB04D), size: 19),
                     ),
                     const SizedBox(width: 12),
                     Text(
@@ -324,7 +324,7 @@ class _SecurityCenterScreenState extends State<SecurityCenterScreen> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _kAccent,
-                      foregroundColor: Colors.white,
+                      foregroundColor: _kTextOnAccent,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
@@ -483,7 +483,7 @@ class _SecurityCenterScreenState extends State<SecurityCenterScreen> {
                           borderRadius: BorderRadius.circular(11),
                         ),
                         child: const Icon(Icons.mail_outline_rounded,
-                            color: const Color(0xFFA78BFA), size: 19),
+                            color: const Color(0xFFFFB04D), size: 19),
                       ),
                       const SizedBox(width: 12),
                       Text(
@@ -703,7 +703,7 @@ class _SecurityCenterScreenState extends State<SecurityCenterScreen> {
                           borderRadius: BorderRadius.circular(11),
                         ),
                         child: const Icon(Icons.lock_outline_rounded,
-                            color: const Color(0xFFA78BFA), size: 19),
+                            color: const Color(0xFFFFB04D), size: 19),
                       ),
                       const SizedBox(width: 12),
                       Text(
@@ -1112,7 +1112,7 @@ class _SecurityCenterScreenState extends State<SecurityCenterScreen> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(Icons.shield_rounded,
-                      color: Colors.white, size: 20),
+                      color: _kTextOnAccent, size: 20),
                 ),
               ],
             ),
@@ -1516,7 +1516,7 @@ class _ToggleTile extends StatelessWidget {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: const Color(0xFF150F24),
+            activeColor: const Color(0xFF1A1206),
             activeTrackColor: accent,
             inactiveThumbColor: subColor,
             inactiveTrackColor: subColor.withOpacity(0.25),

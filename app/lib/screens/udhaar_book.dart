@@ -117,7 +117,7 @@ extension ExpenseCategoryLabel on ExpenseCategory {
 
   Color get color {
     switch (this) {
-      case ExpenseCategory.sab:    return const Color(0xFF7C3AED);
+      case ExpenseCategory.sab:    return const Color(0xFFF7931E);
       case ExpenseCategory.bijli:  return const Color(0xFFFCE047);
       case ExpenseCategory.rent:   return const Color(0xFF56CCF2);
       case ExpenseCategory.maal:   return const Color(0xFF27AE60);
@@ -659,8 +659,8 @@ class _UdhaarBookScreenState extends State<UdhaarBookScreen>
   // stock_list.dart's _kBg), so the only thing visible around the
   // sheet's curve is more of the dark hero, not a stray light edge.
   static const Color _kBg          = Color(0xFF0F0F0F);
-  static const Color _kAccent      = Color(0xFF7C3AED);
-  static const Color _kAccentDark  = Color(0xFF6D28D9);
+  static const Color _kAccent      = Color(0xFFF7931E);
+  static const Color _kAccentDark  = Color(0xFFD97A0B);
   static const Color _kNavBg       = Color(0xFF0F0F0F);
   static const Color _kDark        = Color(0xFF0F0F0F);
   static const Color _kDarkSurface = Color(0xFF1D1D1D); // header icon-chip bg
@@ -1148,7 +1148,7 @@ class _UdhaarBookScreenState extends State<UdhaarBookScreen>
                       ),
                       child: const Icon(
                         Icons.arrow_back_ios_new_rounded,
-                        color: const Color(0xFFA78BFA),
+                        color: const Color(0xFFFFB04D),
                         size:  17,
                       ),
                     ),
@@ -1174,7 +1174,7 @@ class _UdhaarBookScreenState extends State<UdhaarBookScreen>
                       ),
                     ],
                   ),
-                  child: const Icon(Icons.menu_book_rounded, color: Color(0xFFA78BFA), size: 19),
+                  child: const Icon(Icons.menu_book_rounded, color: Color(0xFFFFB04D), size: 19),
                 ),
                 const SizedBox(width: 12),
                 Column(
@@ -1233,7 +1233,7 @@ class _UdhaarBookScreenState extends State<UdhaarBookScreen>
                           fontSize:      11,
                           fontWeight:    FontWeight.w800,
                           letterSpacing: 1.6,
-                          color:         const Color(0xFFA78BFA).withOpacity(0.85),
+                          color:         const Color(0xFFFFB04D).withOpacity(0.85),
                         ),
                       ),
                     ],
@@ -1306,11 +1306,11 @@ class _KhataTabBar extends StatelessWidget {
                       width: segmentWidth,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: const Color(0xFF7C3AED),
+                          color: const Color(0xFFF7931E),
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF7C3AED).withOpacity(0.35),
+                              color: const Color(0xFFF7931E).withOpacity(0.35),
                               blurRadius: 10,
                               offset: const Offset(0, 3),
                             ),
@@ -1398,14 +1398,14 @@ class _EmptyState extends StatelessWidget {
                 begin:  Alignment.topLeft,
                 end:    Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF7C3AED).withOpacity(0.16),
+                  const Color(0xFFF7931E).withOpacity(0.16),
                   const Color(0xFFF1F1EF),
                 ],
               ),
               shape:  BoxShape.circle,
               border: Border.all(color: const Color(0xFFE7E7E3), width: 1.4),
             ),
-            child: Icon(icon, color: const Color(0xFF6D28D9), size: 30),
+            child: Icon(icon, color: const Color(0xFFD97A0B), size: 30),
           ),
           const SizedBox(height: 18),
           Text(
@@ -1442,7 +1442,7 @@ class _LoadingList extends StatelessWidget {
       child: Center(
         child: CircularProgressIndicator(
           strokeWidth: 2.5,
-          color: Color(0xFF7C3AED),
+          color: Color(0xFFF7931E),
         ),
       ),
     );
@@ -1565,7 +1565,7 @@ class _KhataHeroCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF7C3AED).withOpacity(0.16),
+                    const Color(0xFFF7931E).withOpacity(0.16),
                     Colors.transparent,
                   ],
                 ),
@@ -1584,7 +1584,7 @@ class _KhataHeroCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF6D28D9).withOpacity(0.08),
+                    const Color(0xFFD97A0B).withOpacity(0.08),
                     Colors.transparent,
                   ],
                 ),
@@ -1623,21 +1623,21 @@ class _KhataHeroCard extends StatelessWidget {
                         begin:  Alignment.topLeft,
                         end:    Alignment.bottomRight,
                         colors: [
-                          const Color(0xFF7C3AED).withOpacity(0.26),
-                          const Color(0xFF7C3AED).withOpacity(0.06),
+                          const Color(0xFFF7931E).withOpacity(0.26),
+                          const Color(0xFFF7931E).withOpacity(0.06),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFF7C3AED).withOpacity(0.24)),
+                      border: Border.all(color: const Color(0xFFF7931E).withOpacity(0.24)),
                       boxShadow: [
                         BoxShadow(
-                          color:      const Color(0xFF7C3AED).withOpacity(0.12),
+                          color:      const Color(0xFFF7931E).withOpacity(0.12),
                           blurRadius: 12,
                           offset:     const Offset(0, 4),
                         ),
                       ],
                     ),
-                    child: Icon(icon, color: const Color(0xFF7C3AED), size: 18),
+                    child: Icon(icon, color: const Color(0xFFF7931E), size: 18),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1690,7 +1690,7 @@ class _UdhaarSummaryCard extends StatelessWidget {
         style: GoogleFonts.plusJakartaSans(
           fontSize:   36,
           fontWeight: FontWeight.w900,
-          color:      const Color(0xFF7C3AED),
+          color:      const Color(0xFFF7931E),
           height:     1.0,
         ),
       ),
@@ -1762,18 +1762,18 @@ class _SortChipsRow extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               decoration: BoxDecoration(
                 color: isActive
-                    ? const Color(0xFF7C3AED)
+                    ? const Color(0xFFF7931E)
                     : const Color(0xFFFFFFFF),
                 borderRadius: BorderRadius.circular(30),
                 border: Border.all(
                   color: isActive
-                      ? const Color(0xFF7C3AED)
+                      ? const Color(0xFFF7931E)
                       : const Color(0xFFE3E3DF),
                 ),
                 boxShadow: isActive
                     ? [
                         BoxShadow(
-                          color:      const Color(0xFF7C3AED).withOpacity(0.30),
+                          color:      const Color(0xFFF7931E).withOpacity(0.30),
                           blurRadius: 10,
                           offset:     const Offset(0, 4),
                         ),
@@ -1859,12 +1859,12 @@ class _UdhaarCard extends StatelessWidget {
                   gradient: const LinearGradient(
                     begin:  Alignment.topLeft,
                     end:    Alignment.bottomRight,
-                    colors: [Color(0xFFB292F4), Color(0xFF7C3AED)],
+                    colors: [Color(0xFFF4C792), Color(0xFFF7931E)],
                   ),
                 ),
                 child: Container(
                   decoration: const BoxDecoration(
-                    color: Color(0xFF7C3AED),
+                    color: Color(0xFFF7931E),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
@@ -1873,7 +1873,7 @@ class _UdhaarCard extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize:   14,
                         fontWeight: FontWeight.w800,
-                        color:      Colors.white,
+                        color:      const Color(0xFF0F0F0F),
                       ),
                     ),
                   ),
@@ -2009,7 +2009,7 @@ class _SuppliersTab extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize:   36,
               fontWeight: FontWeight.w900,
-              color:      const Color(0xFF7C3AED),
+              color:      const Color(0xFFF7931E),
               height:     1.0,
             ),
           ),
@@ -2037,7 +2037,7 @@ class _SuppliersTab extends StatelessWidget {
                       : Icons.local_shipping_rounded,
                   color: totalOwed == 0
                       ? const Color(0xFF00CC66)
-                      : const Color(0xFF4210A6),
+                      : const Color(0xFFA66110),
                   size: 14,
                 ),
                 const SizedBox(width: 6),
@@ -2051,7 +2051,7 @@ class _SuppliersTab extends StatelessWidget {
                     letterSpacing: 0.5,
                     color: totalOwed == 0
                         ? const Color(0xFF00CC66)
-                        : const Color(0xFF4210A6),
+                        : const Color(0xFFA66110),
                   ),
                 ),
               ],
@@ -2188,7 +2188,7 @@ class _SupplierCard extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       color: isCleared
                           ? const Color(0xFF00CC66)
-                          : const Color(0xFF6D28D9),
+                          : const Color(0xFFD97A0B),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -2222,7 +2222,7 @@ class _SupplierCard extends StatelessWidget {
                     )
                   else
                     Material(
-                      color: const Color(0xFF7C3AED),
+                      color: const Color(0xFFF7931E),
                       borderRadius: BorderRadius.circular(8),
                       child: InkWell(
                         onTap: onPayment,
@@ -2233,7 +2233,7 @@ class _SupplierCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                             boxShadow: [
                               BoxShadow(
-                                color:      const Color(0xFF7C3AED).withOpacity(0.35),
+                                color:      const Color(0xFFF7931E).withOpacity(0.35),
                                 blurRadius: 8,
                                 offset:     const Offset(0, 3),
                               ),
@@ -2307,7 +2307,7 @@ class _KharchaTab extends StatelessWidget {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize:   16,
                   fontWeight: FontWeight.w700,
-                  color:      const Color(0xFF7C3AED),
+                  color:      const Color(0xFFF7931E),
                 ),
               ),
               Text(
@@ -2331,7 +2331,7 @@ class _KharchaTab extends StatelessWidget {
               _StatPill(
                   label: 'Profit',
                   value: 'PKR ${fmt(_profit)}',
-                  color: const Color(0xFF7C3AED)),
+                  color: const Color(0xFFF7931E)),
             ],
           ),
         ),
@@ -2354,18 +2354,18 @@ class _KharchaTab extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
                       color: isActive
-                          ? const Color(0xFF7C3AED)
+                          ? const Color(0xFFF7931E)
                           : const Color(0xFFFFFFFF),
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(
                         color: isActive
-                            ? const Color(0xFF7C3AED)
+                            ? const Color(0xFFF7931E)
                             : const Color(0xFFE3E3DF),
                       ),
                       boxShadow: isActive
                           ? [
                               BoxShadow(
-                                color:      const Color(0xFF7C3AED).withOpacity(0.30),
+                                color:      const Color(0xFFF7931E).withOpacity(0.30),
                                 blurRadius: 10,
                                 offset:     const Offset(0, 4),
                               ),
@@ -2559,7 +2559,7 @@ class _ExpenseRow extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF7C3AED).withOpacity(0.12),
+                            color: const Color(0xFFF7931E).withOpacity(0.12),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -2568,7 +2568,7 @@ class _ExpenseRow extends StatelessWidget {
                               fontSize:      8,
                               fontWeight:    FontWeight.w800,
                               letterSpacing: 0.4,
-                              color:         const Color(0xFF370E8B),
+                              color:         const Color(0xFF8B520E),
                             ),
                           ),
                         ),
@@ -2698,12 +2698,12 @@ class _AddEditExpenseSheetState extends State<_AddEditExpenseSheet> {
                   Container(
                     width: 38, height: 38,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF7C3AED).withOpacity(0.16),
+                      color: const Color(0xFFF7931E).withOpacity(0.16),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
                       _isEditing ? Icons.edit_rounded : Icons.receipt_long_rounded,
-                      color: const Color(0xFF6D28D9), size: 18,
+                      color: const Color(0xFFD97A0B), size: 18,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -2823,7 +2823,7 @@ class _AddEditExpenseSheetState extends State<_AddEditExpenseSheet> {
                       value: _isRecurring,
                       onChanged: (v) => setState(() => _isRecurring = v),
                       activeColor: const Color(0xFF0F0F0F),
-                      activeTrackColor: const Color(0xFF7C3AED),
+                      activeTrackColor: const Color(0xFFF7931E),
                       inactiveThumbColor: const Color(0xFF6E6E6E),
                       inactiveTrackColor: const Color(0xFFE3E3DF),
                     ),
@@ -2838,7 +2838,7 @@ class _AddEditExpenseSheetState extends State<_AddEditExpenseSheet> {
                   height: 52,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF7C3AED),
+                    color: const Color(0xFFF7931E),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
@@ -2952,11 +2952,11 @@ class _AddUdhaarSheetState extends State<_AddUdhaarSheet> {
                 Container(
                   width: 38, height: 38,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF7C3AED).withOpacity(0.16),
+                    color: const Color(0xFFF7931E).withOpacity(0.16),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(Icons.person_add_alt_1_rounded,
-                      color: Color(0xFF6D28D9), size: 18),
+                      color: Color(0xFFD97A0B), size: 18),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -3007,7 +3007,7 @@ class _AddUdhaarSheetState extends State<_AddUdhaarSheet> {
                 height: 52,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF7C3AED),
+                  color: const Color(0xFFF7931E),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Text('SAVE KAREIN',
@@ -3095,11 +3095,11 @@ class _AddSupplierSheetState extends State<_AddSupplierSheet> {
                 Container(
                   width: 38, height: 38,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF7C3AED).withOpacity(0.16),
+                    color: const Color(0xFFF7931E).withOpacity(0.16),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(Icons.local_shipping_outlined,
-                      color: Color(0xFF6D28D9), size: 18),
+                      color: Color(0xFFD97A0B), size: 18),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -3157,7 +3157,7 @@ class _AddSupplierSheetState extends State<_AddSupplierSheet> {
                 height: 52,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF7C3AED),
+                  color: const Color(0xFFF7931E),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Text('SAVE KAREIN',
@@ -3251,11 +3251,11 @@ class _RecordSupplierPaymentSheetState
                 Container(
                   width: 38, height: 38,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF7C3AED).withOpacity(0.16),
+                    color: const Color(0xFFF7931E).withOpacity(0.16),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(Icons.payments_rounded,
-                      color: Color(0xFF6D28D9), size: 18),
+                      color: Color(0xFFD97A0B), size: 18),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -3327,7 +3327,7 @@ class _RecordSupplierPaymentSheetState
                 height: 52,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF7C3AED),
+                  color: const Color(0xFFF7931E),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Text('PAYMENT CONFIRM KAREIN',
@@ -3402,7 +3402,7 @@ class _SheetTextField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF7C3AED), width: 1.6),
+          borderSide: const BorderSide(color: Color(0xFFF7931E), width: 1.6),
         ),
       ),
     );
@@ -3459,12 +3459,12 @@ class _KhataFabState extends State<_KhataFab> {
             gradient: const LinearGradient(
               begin:  Alignment.topLeft,
               end:    Alignment.bottomRight,
-              colors: [Color(0xFFB292F4), Color(0xFF7C3AED)],
+              colors: [Color(0xFFF4C792), Color(0xFFF7931E)],
             ),
             borderRadius: BorderRadius.circular(30),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF7C3AED).withOpacity(0.38),
+                color: const Color(0xFFF7931E).withOpacity(0.38),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               ),
@@ -3567,7 +3567,7 @@ class _BottomNavBar extends StatelessWidget {
             Icon(
               isSelected ? item.activeIcon : item.inactiveIcon,
               color: isSelected
-                  ? const Color(0xFF7C3AED)
+                  ? const Color(0xFFF7931E)
                   : const Color(0xFFA3A3A3),
               size: 23,
             ),
@@ -3579,7 +3579,7 @@ class _BottomNavBar extends StatelessWidget {
                 fontWeight:    isSelected ? FontWeight.w700 : FontWeight.w600,
                 letterSpacing: 0.4,
                 color: isSelected
-                    ? const Color(0xFF7C3AED)
+                    ? const Color(0xFFF7931E)
                     : const Color(0xFFA3A3A3),
               ),
             ),

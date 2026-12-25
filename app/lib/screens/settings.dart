@@ -82,12 +82,12 @@ class _SettingsScreenState extends State<SettingsScreen>
   static const Color _kSheet = Color(0xFFFFFFFF);       // white content sheet
   static const Color _kDarkSurface = Color(0xFF1D1D1D); // dark chips
   static const Color _kDarkMuted = Color(0xFF2E2E2E);   // hairlines on dark
-  static const Color _kAccent = Color(0xFF7C3AED);      // signature lime
-  static const Color _kAccentDark = Color(0xFF6D28D9);  // moss / gradient end
+  static const Color _kAccent = Color(0xFFF7931E);      // signature lime
+  static const Color _kAccentDark = Color(0xFFD97A0B);  // moss / gradient end
   static const Color _kTextWhite = Color(0xFFF8F8F8);
-  static const Color _kTextDark = Color(0xFF150F24);
+  static const Color _kTextDark = Color(0xFF1A1206);
   static const Color _kTextMuted = Color(0xFF9A9A9A);
-  static const Color _kInk = Color(0xFF150F24);         // text on white sheet
+  static const Color _kInk = Color(0xFF1A1206);         // text on white sheet
   static const Color _kInkMuted = Color(0xFF6B6F62);    // muted on white sheet
   static const Color _kLine = Color(0x140F0F0F);        // hairline on white
   static const Color _kSoft = Color(0x0A0F0F0F);        // soft fill on white
@@ -471,7 +471,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.8,
-                            color: const Color(0xFFA78BFA),
+                            color: const Color(0xFFFFB04D),
                           ),
                         ),
                       ),
@@ -699,13 +699,13 @@ class _SettingsScreenState extends State<SettingsScreen>
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.6,
-                            color: isSelected ? Colors.white : _kInk,
+                            color: isSelected ? _kTextDark : _kInk,
                           ),
                         ),
                       ),
                       if (isSelected)
                         const Icon(Icons.check_circle_rounded,
-                            color: Colors.white, size: 20),
+                            color: _kTextDark, size: 20),
                     ],
                   ),
                 ),
@@ -872,7 +872,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.8,
-                            color: const Color(0xFFA78BFA),
+                            color: const Color(0xFFFFB04D),
                           ),
                         ),
                       ),
@@ -1059,7 +1059,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w800,
-                                  color: const Color(0xFFA78BFA),
+                                  color: const Color(0xFFFFB04D),
                                 ),
                               ),
                             ),
@@ -1076,7 +1076,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                           border: Border.all(color: _kAccent, width: 2),
                         ),
                         child: const Icon(Icons.camera_alt_rounded,
-                            color: const Color(0xFFA78BFA), size: 11),
+                            color: const Color(0xFFFFB04D), size: 11),
                       ),
                     ),
                   ],
@@ -1142,7 +1142,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.8,
-                      color: const Color(0xFFA78BFA),
+                      color: const Color(0xFFFFB04D),
                     ),
                   ),
                 ),
@@ -1257,7 +1257,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1,
-                    color: const Color(0xFFA78BFA),
+                    color: const Color(0xFFFFB04D),
                   ),
                 ),
               ),
@@ -1420,7 +1420,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               fontSize: 10.5,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.5,
-              color: Colors.white,
+              color: _kTextDark,
             ),
           ),
         ),
@@ -1559,7 +1559,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFFA78BFA),
+                color: const Color(0xFFFFB04D),
               ),
             ),
           ),

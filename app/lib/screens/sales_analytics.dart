@@ -370,7 +370,7 @@ class _SalesAnalyticsScreenState extends State<SalesAnalyticsScreen>
   // ============================================================
   static const Color _kBg        = Color(0xFF0A0A0A);
   static const Color _kCard      = Color(0xFF1A1A1A);
-  static const Color _kAccent    = Color(0xFF7C3AED);
+  static const Color _kAccent    = Color(0xFFF7931E);
   static const Color _kBorder    = Color(0xFF2A2A2A);
   static const Color _kRed       = Color(0xFFFF4444);
   static const Color _kNavBg     = Color(0xFF0D0D0D);
@@ -683,7 +683,7 @@ class _SalesAnalyticsScreenState extends State<SalesAnalyticsScreen>
                 border: Border.all(color: _kBorder),
               ),
               child: const Icon(Icons.bar_chart_rounded,
-                  color: const Color(0xFFA78BFA), size: 36),
+                  color: const Color(0xFFFFB04D), size: 36),
             ),
             const SizedBox(height: 20),
             Text(
@@ -729,7 +729,7 @@ class _SalesAnalyticsScreenState extends State<SalesAnalyticsScreen>
           fontSize:      18,
           fontWeight:    FontWeight.w900,
           letterSpacing: 1,
-          color:         const Color(0xFF7C3AED),
+          color:         const Color(0xFFF7931E),
         ),
       ),
       actions: [
@@ -740,16 +740,16 @@ class _SalesAnalyticsScreenState extends State<SalesAnalyticsScreen>
           padding: const EdgeInsets.symmetric(
               horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: const Color(0xFF7C3AED).withOpacity(0.10),
+            color: const Color(0xFFF7931E).withOpacity(0.10),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFF7C3AED).withOpacity(0.6)),
+            border: Border.all(color: const Color(0xFFF7931E).withOpacity(0.6)),
           ),
           child: Text(
             _activePeriod.label,
             style: GoogleFonts.plusJakartaSans(
               fontSize:   11,
               fontWeight: FontWeight.w700,
-              color:      const Color(0xFF7C3AED),
+              color:      const Color(0xFFF7931E),
             ),
           ),
         ),
@@ -794,7 +794,7 @@ class _SalesAnalyticsScreenState extends State<SalesAnalyticsScreen>
           style: GoogleFonts.plusJakartaSans(
             fontSize:   13,
             fontWeight: FontWeight.w700,
-            color:      const Color(0xFF7C3AED),
+            color:      const Color(0xFFF7931E),
           ),
         ),
       );
@@ -831,7 +831,7 @@ class _PeriodTabsRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 9),
                 decoration: BoxDecoration(
                   color: isActive
-                      ? const Color(0xFF7C3AED)
+                      ? const Color(0xFFF7931E)
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -887,7 +887,7 @@ class _SalesChartCard extends StatelessWidget {
         border:       Border.all(color: const Color(0xFF2A2A2A)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF7C3AED).withOpacity(0.05),
+            color: const Color(0xFFF7931E).withOpacity(0.05),
             blurRadius: 24,
             spreadRadius: -6,
             offset: const Offset(0, 12),
@@ -907,11 +907,11 @@ class _SalesChartCard extends StatelessWidget {
                     width:  22,
                     height: 22,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF7C3AED).withOpacity(0.12),
+                      color: const Color(0xFFF7931E).withOpacity(0.12),
                       borderRadius: BorderRadius.circular(7),
                     ),
                     child: const Icon(Icons.bar_chart_rounded,
-                        size: 13, color: Color(0xFF7C3AED)),
+                        size: 13, color: Color(0xFFF7931E)),
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -931,12 +931,12 @@ class _SalesChartCard extends StatelessWidget {
                     horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: isPositive
-                      ? const Color(0xFF0E0322)
+                      ? const Color(0xFF221403)
                       : const Color(0xFF2A0A0A),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: isPositive
-                        ? const Color(0xFF160638)
+                        ? const Color(0xFF382106)
                         : const Color(0xFF4A1A1A),
                   ),
                 ),
@@ -949,7 +949,7 @@ class _SalesChartCard extends StatelessWidget {
                           : Icons.trending_down_rounded,
                       size: 13,
                       color: isPositive
-                          ? const Color(0xFF7C3AED)
+                          ? const Color(0xFFF7931E)
                           : const Color(0xFFFF4444),
                     ),
                     const SizedBox(width: 3),
@@ -959,7 +959,7 @@ class _SalesChartCard extends StatelessWidget {
                         fontSize:   11,
                         fontWeight: FontWeight.w700,
                         color: isPositive
-                            ? const Color(0xFF7C3AED)
+                            ? const Color(0xFFF7931E)
                             : const Color(0xFFFF4444),
                       ),
                     ),
@@ -1045,8 +1045,8 @@ class _BarChart extends StatelessWidget {
                       begin: Alignment.bottomCenter,
                       end:   Alignment.topCenter,
                       colors: isHighest
-                          ? const [Color(0xFF4311A7), Color(0xFF7C3AED)]
-                          : const [Color(0xFF0E0322), Color(0xFF140532)],
+                          ? const [Color(0xFFA76211), Color(0xFFF7931E)]
+                          : const [Color(0xFF221403), Color(0xFF321D05)],
                     ),
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(6),
@@ -1054,7 +1054,7 @@ class _BarChart extends StatelessWidget {
                     boxShadow: isHighest
                         ? [
                             BoxShadow(
-                              color: const Color(0xFF7C3AED).withOpacity(0.35),
+                              color: const Color(0xFFF7931E).withOpacity(0.35),
                               blurRadius: 10,
                               offset: const Offset(0, -2),
                             ),
@@ -1070,7 +1070,7 @@ class _BarChart extends StatelessWidget {
                     fontSize:   9,
                     fontWeight: isHighest ? FontWeight.w700 : FontWeight.w500,
                     color: isHighest
-                        ? const Color(0xFF7C3AED)
+                        ? const Color(0xFFF7931E)
                         : const Color(0xFF666666),
                   ),
                 ),
@@ -1137,9 +1137,9 @@ class _SummaryStatsGrid extends StatelessWidget {
                 icon:         Icons.trending_up_rounded,
                 label:        'NET PROFIT',
                 value:        'PKR ${fmt(netProfit)}',
-                valueColor:   const Color(0xFF7C3AED),
+                valueColor:   const Color(0xFFF7931E),
                 subLabel:     netProfit >= 0 ? 'PROFIT' : 'LOSS',
-                subLabelColor: const Color(0xFF7C3AED),
+                subLabelColor: const Color(0xFFF7931E),
                 hasAccentBorder: true,
               ),
             ),
@@ -1195,7 +1195,7 @@ class _StatCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: hasAccentBorder
             ? const Border(
-                left: BorderSide(color: Color(0xFF7C3AED), width: 3),
+                left: BorderSide(color: Color(0xFFF7931E), width: 3),
               )
             : Border.all(color: const Color(0xFF2A2A2A)),
         boxShadow: [
@@ -1280,15 +1280,15 @@ class _AiInsightBox extends StatelessWidget {
           begin: Alignment.topLeft,
           end:   Alignment.bottomRight,
           colors: [
-            const Color(0xFF7C3AED).withOpacity(0.10),
-            const Color(0xFF080215),
+            const Color(0xFFF7931E).withOpacity(0.10),
+            const Color(0xFF150C02),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF7C3AED).withOpacity(0.25)),
+        border: Border.all(color: const Color(0xFFF7931E).withOpacity(0.25)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF7C3AED).withOpacity(0.06),
+            color: const Color(0xFFF7931E).withOpacity(0.06),
             blurRadius: 20,
             spreadRadius: -4,
           ),
@@ -1304,7 +1304,7 @@ class _AiInsightBox extends StatelessWidget {
                 width:  30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF7C3AED).withOpacity(0.16),
+                  color: const Color(0xFFF7931E).withOpacity(0.16),
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
@@ -1318,7 +1318,7 @@ class _AiInsightBox extends StatelessWidget {
                   fontSize:      10,
                   fontWeight:    FontWeight.w800,
                   letterSpacing: 1.4,
-                  color:         const Color(0xFF7C3AED),
+                  color:         const Color(0xFFF7931E),
                 ),
               ),
             ],
@@ -1440,7 +1440,7 @@ class _TopItemRow extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: rank == 1
                       ? const LinearGradient(
-                          colors: [Color(0xFF4311A7), Color(0xFF7C3AED)],
+                          colors: [Color(0xFFA76211), Color(0xFFF7931E)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         )
@@ -1459,7 +1459,7 @@ class _TopItemRow extends StatelessWidget {
                       fontWeight: FontWeight.w900,
                       color: rank == 1
                           ? const Color(0xFF0A0A0A)
-                          : const Color(0xFF7C3AED),
+                          : const Color(0xFFF7931E),
                     ),
                   ),
                 ),
@@ -1510,7 +1510,7 @@ class _TopItemRow extends StatelessWidget {
               minHeight:       4,
               backgroundColor: const Color(0xFF2A2A2A),
               valueColor:      const AlwaysStoppedAnimation<Color>(
-                  Color(0xFF7C3AED)),
+                  Color(0xFFF7931E)),
             ),
           ),
         ],
@@ -1543,7 +1543,7 @@ class _PdfReportButton extends StatelessWidget {
           border:       Border.all(color: const Color(0xFF2A2A2A)),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF7C3AED).withOpacity(0.06),
+              color: const Color(0xFFF7931E).withOpacity(0.06),
               blurRadius: 16,
               spreadRadius: -4,
             ),
@@ -1556,7 +1556,7 @@ class _PdfReportButton extends StatelessWidget {
                   height: 20,
                   child:  CircularProgressIndicator(
                     strokeWidth: 2,
-                    color:       Color(0xFF7C3AED),
+                    color:       Color(0xFFF7931E),
                   ),
                 )
               : Row(
@@ -1566,12 +1566,12 @@ class _PdfReportButton extends StatelessWidget {
                       width:  30,
                       height: 30,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF7C3AED).withOpacity(0.14),
+                        color: const Color(0xFFF7931E).withOpacity(0.14),
                         borderRadius: BorderRadius.circular(9),
                       ),
                       child: const Icon(
                         Icons.picture_as_pdf_rounded,
-                        color: Color(0xFF7C3AED),
+                        color: Color(0xFFF7931E),
                         size:  16,
                       ),
                     ),
