@@ -1,35 +1,42 @@
+import Copy from "@/components/ui/Copy";
 import { demoLogin, site } from "@/config/site";
+
+const steps = [
+  ["Download karein", "Android phone par neeche wala button dabayein."],
+  ["Install allow karein", "Phone ijazat maange to browser ko allow karein, baad mein band kar dein."],
+  ["Login karein", "Demo login app mein pehle se bhara hota hai. Bas Login dabayein."],
+];
 
 export default function Download({ apkReady }: { apkReady: boolean }) {
   return (
-    <section id="download" className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-5 py-20 lg:grid-cols-2">
-      <div>
-        <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">Android par chala kar dekhein</h2>
-        <ol className="mt-8 list-decimal space-y-3 pl-5 text-lg text-white/70 marker:text-purple">
-          <li>Android phone par install button dabayein.</li>
-          <li>Phone ijazat maange to is browser se install allow karein, baad mein band kar dein.</li>
-          <li>App kholein, apna naam likhein aur demo login daalein.</li>
-        </ol>
-        {apkReady ? (
-          <a href={site.apkUrl} className="mt-8 inline-block rounded-full bg-purple px-8 py-4 font-semibold hover:bg-purple/85">
-            APK download karein
-          </a>
-        ) : (
-          <p className="mt-8 inline-block rounded-full border border-line px-8 py-4 text-mute">APK jald aa rahi hai</p>
-        )}
-        <p className="mt-4 text-sm text-mute">iPhone par APK install nahi hoti. Wahan upar wala phone demo chalayein.</p>
-      </div>
-      <div className="self-center rounded-[2rem] bg-tint p-8 text-night">
-        <h3 className="text-2xl font-semibold">Demo login</h3>
-        <dl className="mt-5 space-y-4">
-          {[["Email", demoLogin.email], ["Password", demoLogin.password]].map(([label, value]) => (
-            <div key={label} className="rounded-2xl bg-white px-5 py-4">
-              <dt className="text-sm text-night/60">{label}</dt>
-              <dd className="select-all break-all font-display text-2xl font-semibold text-purple">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-5 text-sm text-night/70">Yeh sirf demo ke liye hai. App mein apna asli password na likhein.</p>
+    <section id="download" className="mx-auto max-w-6xl px-5 py-32">
+      <h2 data-reveal className="max-w-3xl">Apne phone par chala kar dekhein</h2>
+      <div className="mt-14 grid gap-12 lg:grid-cols-2">
+        <div>
+          <ol className="relative space-y-10 border-l border-white/15 pl-10">
+            {steps.map(([t, x], i) => (
+              <li key={t} data-reveal={i * 0.1} className="relative">
+                <span className="absolute -left-[3.65rem] grid size-9 place-items-center rounded-full bg-purple font-bold">{i + 1}</span>
+                <h3 className="text-2xl font-semibold">{t}</h3>
+                <p className="mt-1 text-mute">{x}</p>
+              </li>
+            ))}
+          </ol>
+          {apkReady ? (
+            <a href={site.apkUrl} className="mt-12 inline-block rounded-full bg-purple px-10 py-5 text-lg font-semibold transition hover:-translate-y-1">APK download karein</a>
+          ) : (
+            <p className="mt-12 inline-block rounded-full border border-line px-10 py-5 text-mute">APK jald aa rahi hai</p>
+          )}
+          <p className="mt-4 text-sm text-mute">iPhone par APK install nahi hoti. Wahan upar screens dekhein.</p>
+        </div>
+        <div data-reveal className="self-start rounded-[2.5rem] bg-purple p-8 sm:p-10">
+          <h3 className="mb-6 text-3xl font-bold">Demo login</h3>
+          <div className="space-y-3">
+            <Copy label="Email" value={demoLogin.email} />
+            <Copy label="Password" value={demoLogin.password} />
+          </div>
+          <p className="mt-6 text-sm text-tint">SMS code maange to 123456, password reset code 1234. Apna asli password na likhein.</p>
+        </div>
       </div>
     </section>
   );

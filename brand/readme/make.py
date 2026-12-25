@@ -1,0 +1,137 @@
+"""README ki animated SVG images banata hai:  python3 brand/readme/make.py
+Fonts website/node_modules se aate hain (pehle `npm ci`)."""
+import base64, pathlib
+
+HERE = pathlib.Path(__file__).parent
+FONTS = HERE.parents[1] / "website/node_modules/@fontsource-variable"
+P, N, S, G, M, T, L = "#7C3AED", "#0C1010", "#141414", "#222222", "#A0A09A", "#EDE5FF", "#A78BFA"
+MARK = ["M0 0H200A100 100 0 0 1 300 100A100 100 0 0 1 200 200V100H0Z", "M0 200A100 100 0 0 1 100 100V300H0Z",
+        "M100 200H300V300H200A100 100 0 0 1 100 200Z"]
+
+def font(name, file):
+    b = base64.b64encode((FONTS / name / "files" / file).read_bytes()).decode()
+    return f"@font-face{{font-family:O;src:url(data:font/woff2;base64,{b}) format('woff2');font-weight:100 900}}"
+
+CSS = font("outfit", "outfit-latin-wght-normal.woff2") + """
+text{font-family:O,system-ui,sans-serif}
+.up{animation:up 1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.fl{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.bar{animation:bar 4s cubic-bezier(.2,.9,.2,1) infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes bar{0%{transform:scaleY(0)}30%,92%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+"""
+
+def t(x, y, s, size=20, fill="#fff", w=600, a="start", extra=""):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{w}" text-anchor="{a}" {extra}>{s}</text>'
+
+def r(x, y, w, h, rx=16, fill=G, extra=""):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" {extra}/>'
+
+def mark(x, y, size, fill="#fff", extra=""):
+    return f'<g transform="translate({x} {y}) scale({size/300})" fill="{fill}" {extra}>' + "".join(f'<path d="{d}"/>' for d in MARK) + "</g>"
+
+def anim(cls, delay, body):
+    return f'<g class="{cls}" style="animation-delay:{delay}s">{body}</g>'
+
+def row(y, a, b, c, light=False, red=False):
+    bg, fg = ("#fff", N) if light else (G, "#fff")
+    return (r(16, y, 248, 52, 16, bg) + r(26, y + 10, 32, 32, 10, "#EF444433" if red else P + "33")
+            + t(42, y + 31, a[0], 14, "#EF4444" if red else P, 700, "middle")
+            + t(68, y + 23, a, 13, fg) + t(68, y + 40, b, 11, M, 500) + t(252, y + 31, c, 13, "#EF4444" if red else fg, 700, "end"))
+
+def home():
+    s = r(0, 0, 280, 580, 36, "#0F0F0F") + mark(24, 50, 22, P) + t(56, 67, "ALIYAN STORE", 14, w=700)
+    s += r(16, 88, 248, 108, 22, P) + t(36, 115, "AAJ KI SALE", 10, T, 700) + t(36, 150, "PKR 12,540", 30, w=700)
+    s += r(36, 162, 130, 20, 10, "#00000055") + t(46, 176, "62% of daily target", 10, w=500)
+    for i, n in enumerate(["Udhaar", "Stock", "Barcode", "AI"]):
+        x = 45 + i * 63
+        s += f'<circle cx="{x}" cy="230" r="21" fill="#fff"/>' + t(x, 236, n[0], 16, N, 700, "middle") + t(x, 268, n, 10, "#ccc", 500, "middle")
+    s += r(0, 286, 280, 294, 30, "#F8F8F8") + r(16, 304, 248, 40, 20, P) + t(140, 329, "+ NAYA BILL BANAO", 13, w=700, a="middle")
+    s += t(18, 370, "Recent invoices", 12, N, 700) + row(380, "Ahmed Raza", "INV-1012", "3,700", True) + row(438, "Bilal Traders", "INV-1011", "9,600", True)
+    s += r(0, 510, 280, 70, 34, "#0F0F0F")
+    for i, n in enumerate(["HOME", "INVOICE", "KHATA", "MORE"]):
+        s += t(40 + i * 67, 550, n, 10, L if i == 0 else "#666", 700, "middle")
+    return s
+
+def khata():
+    s = r(0, 0, 280, 580, 36, "#0F0F0F") + t(20, 70, "KHATA BOOK", 17, w=700)
+    s += r(16, 88, 248, 90, 22, P) + t(36, 116, "LENA BAAKI HAI", 10, T, 700) + t(36, 153, "PKR 11,660", 30, w=700)
+    s += row(196, "Kamran Sheikh", "4 din se", "4,200") + row(256, "Ahmed Raza", "21 din se", "6,500", red=True) + row(316, "Hira Fatima", "12 din se", "960")
+    return s + r(16, 388, 248, 42, 21, "#25D366") + t(140, 414, "WhatsApp par yaad dilayein", 12, N, 700, "middle")
+
+def stats():
+    s = r(0, 0, 280, 580, 36, "#0F0F0F") + t(20, 70, "SALES ANALYTICS", 17, w=700) + t(20, 108, "IS HAFTE", 10, M, 700)
+    s += t(20, 146, "PKR 48,920", 34, w=700) + r(16, 170, 248, 200, 22)
+    for i, h in enumerate([64, 99, 56, 124, 88, 160, 112]):
+        s += r(32 + i * 32, 354 - h, 22, h, 7, P if h == 160 else "#FFFFFF22", f'class="bar" style="animation-delay:{i*.12}s"')
+    return s + row(386, "Cooking Oil 5L", "24 bikay", "76,800") + row(446, "Bilal Traders", "3 bill", "14,200")
+
+def phone(x, y, screen, scale=1, rot=0, delay=0):
+    return (f'<g transform="translate({x} {y}) rotate({rot} 140 290) scale({scale})">' + anim("fl", delay,
+            r(-9, -9, 298, 598, 45, "#000", 'stroke="#FFFFFF33"') + screen + r(95, 10, 90, 22, 11, "#000")) + "</g>")
+
+def save(name, w, h, label, body, bg=N, defs=""):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}">'
+           f'<style>{CSS}</style><defs><clipPath id="c"><rect width="{w}" height="{h}" rx="32"/></clipPath>'
+           f'<radialGradient id="g"><stop stop-color="{P}" stop-opacity=".65"/><stop offset="1" stop-color="{P}" stop-opacity="0"/></radialGradient>{defs}</defs>'
+           f'<g clip-path="url(#c)">{r(0, 0, w, h, 0, bg)}{body}</g></svg>')
+    (HERE / f"{name}.svg").write_text(svg)
+
+# 1. Hero: logo jud kar banta hai, phir naam aur phone
+pieces = "".join(f'<path d="{d}" class="pc" style="--x:{x}px;--y:{y}px;animation-delay:{i*.18}s"/>'
+                 for i, (d, x, y) in enumerate(zip(MARK, [0, -300, 300], [-300, 150, 150])))
+hero = ('<style>.pc{animation:pc 6s cubic-bezier(.2,.9,.2,1) infinite both}'
+        '@keyframes pc{0%{opacity:0;transform:translate(var(--x),var(--y))}18%,92%{opacity:1;transform:none}100%{opacity:0}}</style>'
+        + '<circle cx="900" cy="340" r="420" fill="url(#g)"/>'
+        + t(600, 440, "RAQAM", 340, "#FFFFFF0D", 800, "middle", 'letter-spacing="-8"')
+        + f'<g transform="translate(80 90) scale(.28)" fill="{P}">{pieces}</g>'
+        + anim("up", .4, t(76, 290, "Dukaan ka hisaab,", 68, w=800, extra='letter-spacing="-2"'))
+        + anim("up", .55, t(76, 362, "ab jeb mein", 68, w=800, extra='letter-spacing="-2"'))
+        + anim("up", .75, t(80, 412, "Bill, udhaar khata, stock aur sales report", 24, M, 500))
+        + anim("up", .95, r(80, 450, 236, 54, 27, P) + t(198, 484, "Android demo app", 18, w=700, a="middle"))
+        + phone(770, 70, home(), 1, 9))
+save("hero", 1200, 600, "RAQAM: dukaan ka hisaab, ab jeb mein", hero)
+
+# 2. Teen screens
+screens = ('<circle cx="600" cy="360" r="450" fill="url(#g)"/>' + phone(160, 130, khata(), 1, -8, -2)
+           + phone(760, 130, stats(), 1, 8, -4) + phone(460, 60, home()))
+save("screens", 1200, 700, "App ki screens: khata, home aur sales analytics", screens)
+
+# 3. Features bento
+def tile(x, y, w, h, fill, title, sub, fg="#fff", sfg=M, delay=0, extra=""):
+    return anim("up", delay, r(x, y, w, h, 28, fill) + extra + t(x + 32, y + 52, title, 30, fg, 700) + t(x + 32, y + 84, sub, 18, sfg, 500))
+
+bars = "".join(r(52 + i * 92, 320 - hh, 62, hh, 14, P if hh == 170 else "#FFFFFF1F", f'class="bar" style="animation-delay:{i*.1}s"')
+               for i, hh in enumerate([60, 100, 72, 128, 86, 170, 112, 150]))
+code = "".join(r(836 + i * 20, 470, [6, 14, 4, 10][i % 4], 80, 1, N) for i in range(15))
+scan = r(830, 466, 310, 4, 2, P, 'class="sc"')
+b = '<style>.sc{animation:sc 2.4s ease-in-out infinite alternate}@keyframes sc{to{transform:translateY(84px)}}</style>'
+b += tile(20, 20, 780, 330, N, "Sales analytics", "Din, hafte aur mahine ka muqabla", extra=bars)
+b += tile(820, 20, 360, 330, P, "PDF invoice", "Banayein, print ya share karein", sfg=T, delay=.1, extra=mark(1000, 180, 150, "#0C101055"))
+b += tile(20, 370, 385, 210, "#fff", "Udhaar khata", "Grahak, supplier, kharcha", N, "#555", .2, t(52, 540, "PKR 11,660", 40, P, 800))
+b += tile(425, 370, 375, 210, S, "Live stock", "Kam aur khatam ki alert", delay=.3, extra=r(457, 500, 310, 14, 7, G) + r(457, 500, 230, 14, 7, P, 'class="bar"') + t(457, 545, "Cheeni 1kg: sirf 3 bachay", 16, L))
+b += tile(820, 370, 360, 210, "#fff", "Barcode scan", "Camera se item dhoondein", N, "#555", .4, code + scan)
+save("features", 1200, 600, "Features: sales analytics, PDF invoice, udhaar khata, live stock, barcode scan", b, T)
+
+# 4. Client ka safar
+steps = [("Website kholein", "GitHub ke link se"), ("APK install karein", "Android phone par"),
+         ("Demo chalayein", "Farzi data ke sath"), ("Rabta karein", "Apni dukaan ki app")]
+w = ('<style>.go{animation:go 6s linear infinite}@keyframes go{to{transform:translateX(900px)}}</style>'
+     + r(150, 98, 900, 4, 2, "#474743") + '<g class="go">' + f'<circle cx="150" cy="100" r="34" fill="url(#g)"/><circle cx="150" cy="100" r="9" fill="{L}"/></g>')
+for i, (a, c) in enumerate(steps):
+    x = 150 + i * 300
+    w += anim("up", i * .2, f'<circle cx="{x}" cy="100" r="30" fill="{P}"/>' + t(x, 109, i + 1, 24, w=800, a="middle")
+              + t(x, 178, a, 24, w=700, a="middle") + t(x, 210, c, 17, M, 500, "middle"))
+save("workflow", 1200, 250, "Website kholein, APK install karein, demo chalayein, rabta karein", w, S)
+
+# 5. Banner
+d = ('<style>.tk{animation:tk 18s linear infinite}@keyframes tk{to{transform:translateX(-600px)}}</style>'
+     + mark(-60, -60, 300, "#0C101040") + mark(960, 90, 300, "#0C101040")
+     + anim("up", 0, t(600, 110, "Khud chala kar dekhein", 58, w=800, a="middle"))
+     + anim("up", .2, t(600, 156, "demo@raqam.test   |   raqam123", 24, T, 600, "middle"))
+     + r(0, 200, 1200, 70, 0, N) + '<g class="tk">'
+     + "".join(t(i * 600, 245, "Bill  •  Udhaar  •  Stock  •  Barcode  •  Reports", 24, w=700) for i in range(4)) + "</g>")
+save("download", 1200, 270, "Demo app download karein. Login demo@raqam.test, password raqam123", d, P)
+print("bana diye:", sorted(p.name for p in HERE.glob("*.svg")))

@@ -1,33 +1,158 @@
 name: raqam
-description: RAQAM showcase demo app.
-publish_to: none
-version: 1.0.0+1 # build number GitHub Actions deta hai
+description: RAQAM - Digital Dukaan Management System
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none'
+
+# The following defines the version and build number for your application.
+version: 1.0.0+1
 
 environment:
-  sdk: ">=3.4.0 <4.0.0"
+  sdk: ">=3.0.0 <4.0.0"
 
+# Dependencies
 dependencies:
   flutter:
     sdk: flutter
-  shared_preferences: ^2.3.0
-  url_launcher: ^6.3.0
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # BACKEND — Firebase (Auth + Firestore) + networking for Cloudinary
+  # ────────────────────────────────────────────────────────────────────────────
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  cloud_firestore: ^5.5.0
+  http: ^1.2.2
+  # Demo backend (Firebase ki jagah, phone ke andar)
+  fake_cloud_firestore: ^3.1.0
+  firebase_auth_mocks: ^0.14.1
+
+  # TOTP code generation/verification for Authenticator-App 2FA
+  # (two_factor_auth_screen.dart / security_center_screen.dart)
+  otp: ^3.1.4
+
+  # UI & Styling
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  font_awesome_flutter: ^10.7.0
+
+  # Phone Input & Validation
+  intl_phone_field: ^3.2.0
+
+  # Animations
+  animate_do: ^3.3.4
+
+  # Barcode Scanner
+  mobile_scanner: ^6.0.2
+
+  # PDF Generation
+  pdf: ^3.11.1
+  printing: ^5.13.4
+
+  # Open WhatsApp / links
+  url_launcher: ^6.3.1
+
+  # File & Storage
+  path_provider: ^2.1.5
+  image_picker: ^1.1.2
+  shared_preferences: ^2.3.2
+
+  # Real device name/model for security_center_screen.dart's
+  # "Where You're Logged In" section (replaces a hardcoded fake device)
+  device_info_plus: ^11.2.0
+
+  # Date Formatting
+  intl: ^0.19.0
+  video_player: ^2.11.1
+
+  # SVG Icons
+  flutter_svg: ^2.0.10+1
+
+  # QR Code rendering (used by two_factor_auth_screen.dart to show the
+  # authenticator-app setup QR code)
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^5.0.0
 
+# Flutter specific configuration
 flutter:
   uses-material-design: true
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # ASSETS
+  # ────────────────────────────────────────────────────────────────────────────
+  assets:
+    - assets/images/
+    - assets/fonts/
+    - assets/images/logo.png
+    - assets/images/ai_assistant_icon.png
+    - assets/images/ai_assistant_robot.png
+    - assets/images/welcome_bg_explore.png
+    - assets/images/invoice_hero_banner_1.png
+    - assets/images/invoice_hero_banner_2.png
+    - assets/images/invoice_hero_banner_3.png
+    - assets/images/invoice_hero_banner_4.png
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # FONTS
+  # ────────────────────────────────────────────────────────────────────────────
+  # Plus Jakarta Sans is bundled locally instead of being left to
+  # google_fonts' dynamic fetch, so screens load fast even offline / on a
+  # slow first connection.
+  #
+  # REQUIRED: place these exact files inside assets/fonts/ before running:
+  #   PlusJakartaSans-Regular.ttf
+  #   PlusJakartaSans-Medium.ttf
+  #   PlusJakartaSans-SemiBold.ttf
+  #   PlusJakartaSans-Bold.ttf
+  #   PlusJakartaSans-ExtraBold.ttf
+  #   NotoNastaliqUrdu-Regular.ttf
+  #
+  # Download from https://fonts.google.com/specimen/Plus+Jakarta+Sans and
+  # https://fonts.google.com/noto/specimen/Noto+Nastaliq+Urdu
+  #
+  # In main.dart, before runApp(), keep this line so the app never tries to
+  # fetch fonts from the network at runtime:
+  #   GoogleFonts.config.allowRuntimeFetching = false;
   fonts:
-    - family: Outfit
+    - family: PlusJakartaSans
       fonts:
-        - asset: assets/fonts/Outfit-600.ttf
-          weight: 600
-        - asset: assets/fonts/Outfit-700.ttf
-          weight: 700
-    - family: Figtree
-      fonts:
-        - asset: assets/fonts/Figtree-400.ttf
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Figtree-600.ttf
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
           weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+
+    # Urdu Font for Urdu Text (For splash screen Urdu text)
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: assets/fonts/NotoNastaliqUrdu-Regular.ttf
+          weight: 400
+
+# ────────────────────────────────────────────────────────────────────────────
+# NOTES:
+# ────────────────────────────────────────────────────────────────────────────
+# 1. intl_phone_field is added for country code picker in login screen
+# 2. NotoNastaliqUrdu is kept for Urdu text in splash screen
+# 3. Logo file must be named logo.png at assets/images/logo.png
+# 4. splash_screen.dart around line ~274 must reference
+#    "assets/images/logo.png" (not the old "app_logo.jpg") or the splash
+#    screen will crash on load — fix that in code separately if not done yet.
+# 5. flutter_svg is used for assets/icons/*.svg
+# 6. google.png / apple.png (Login screen social buttons) must sit directly
+#    inside assets/icons/ (not a subfolder)
+# 7. qr_flutter is required by two_factor_auth_screen.dart to render the
+#    authenticator-app setup QR code
+# 8. assets/images/ai_assistant_icon.png is used by ai_assistant.dart for
+#    the AI Assistant screen logo — the actual PNG must exist at that path
+# 9. firebase_core / firebase_auth / cloud_firestore added for backend
+#    (login, signup, OTP, and all app data). Run `flutter pub get` after
+#    this, then run `flutterfire configure` in the project root to
+#    generate lib/firebase_options.dart before the app will build.

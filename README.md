@@ -1,31 +1,55 @@
-![RAQAM](brand/social/github-banner.png)
+<a href="https://github.com/BuildsByAliyan/raqam-app/releases/latest"><img src="brand/readme/hero.svg" width="100%" alt="RAQAM: dukaan ka hisaab, ab jeb mein"></a>
 
-# RAQAM
+<p align="center">
+  <a href="https://github.com/BuildsByAliyan/raqam-app/releases/latest/download/raqam-demo.apk"><img src="https://img.shields.io/badge/Download-Android%20APK-7C3AED?style=for-the-badge&logo=android&logoColor=white" alt="APK download"></a>
+  <img src="https://img.shields.io/badge/Flutter-0C1010?style=for-the-badge&logo=flutter&logoColor=A78BFA" alt="Flutter">
+  <img src="https://img.shields.io/badge/Next.js-0C1010?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+</p>
 
-Dukaandaar ke liye hisaab-kitab app ka showcase: bill, udhaar aur stock ek jagah.
-Is demo mein dikhaya gaya saara data farzi hai.
+**RAQAM** dukaandaar ke liye bill, udhaar khata, stock aur sales report ki app hai. Yeh **showcase demo** hai: data farzi hai aur sirf aapke phone mein rehta hai.
 
-## Folders
+<img src="brand/readme/screens.svg" width="100%" alt="App ki screens">
+
+## Kya kya hai
+
+<img src="brand/readme/features.svg" width="100%" alt="Features">
+
+| Hissa | Kya kar sakte hain |
+|---|---|
+| Invoice | Bill banana, discount/tax, PDF, WhatsApp share |
+| Khata | Udhaar, supplier, kharcha |
+| Stock | Item add/edit, kam stock alert, barcode |
+| Reports | Sales analytics aur PDF report |
+| Account | Profile, dukaan ki details, password, security settings |
+| AI assistant | Demo jawab, farzi data se (asli AI nahi) |
+
+## Kaise chalta hai
+
+<img src="brand/readme/workflow.svg" width="100%" alt="Website se rabta tak ke 4 qadam">
+
+## Demo login
+
+<img src="brand/readme/download.svg" width="100%" alt="Demo login">
+
+| Email | Password | SMS code | Reset code |
+|---|---|---|---|
+| `demo@raqam.test` | `raqam123` | `123456` | `1234` |
+
+## Project
 
 | Folder | Kya hai |
 |---|---|
-| `website/` | Next.js landing page (Vercel par) |
-| `app/` | Flutter demo app (phase 3 se) |
-| `brand/` | Logo, app icon, social images |
+| `app/` | Flutter demo app |
+| `website/` | Next.js website (Vercel, Root Directory = `website`) |
+| `brand/` | Logo, social images, README animations |
 | `docs/` | Design system aur roadmap |
 
-## Website chalayein
-
 ```bash
-cd website
-npm install
-npm run dev
+cd website && npm install && npm run dev
 ```
 
-## Vercel par deploy
+APK GitHub Actions khud banata hai (`.github/workflows/app.yml`). Website ke links aur WhatsApp number: `website/src/config/site.ts`.
 
-1. Vercel mein yeh repo import karein.
-2. **Root Directory** mein `website` chunein.
-3. Deploy dabayein.
+## Apni dukaan ki app chahiye?
 
-Links aur WhatsApp number: `website/src/config/site.ts`
+[GitHub par message likhein](https://github.com/BuildsByAliyan/raqam-app/issues/new)
