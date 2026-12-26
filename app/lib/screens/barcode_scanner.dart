@@ -154,7 +154,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
           MobileScanner(
             controller: _controller,
             onDetect:   _onDetect,
-            errorBuilder: (context, error) {
+            errorBuilder: (context, error, child) {
               final bool permissionDenied =
                   error.errorCode == MobileScannerErrorCode.permissionDenied;
               return Container(

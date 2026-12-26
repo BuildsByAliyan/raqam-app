@@ -36,7 +36,7 @@ export default function Showcase() {
         <div>
           {items.map(({ title, text, points, Screen: Small }, i) => (
             <div key={title} data-i={i} ref={(el) => { refs.current[i] = el; }}
-              className={`py-12 transition-opacity duration-500 lg:flex lg:min-h-[80vh] lg:flex-col lg:justify-center lg:py-0 ${i === active ? "" : "lg:opacity-15"}`}>
+              className={`py-12 transition-opacity duration-500 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-0 ${i === active ? "" : "lg:opacity-15"}`}>
               <h3 className="text-3xl font-bold tracking-tight sm:text-5xl">{title}</h3>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-mute">{text}</p>
               <ul className="mt-6 space-y-3">

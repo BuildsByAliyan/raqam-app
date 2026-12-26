@@ -358,7 +358,7 @@ class _SalesAnalyticsScreenState extends State<SalesAnalyticsScreen>
   // photo the shop owner sets once shows up here too, live.
   static const String _kProfileNameKey  = 'shop_profile_name';
   static const String _kProfilePhotoKey = 'shop_profile_photo_path';
-  String  _shopName  = 'Ilyas Store';
+  String  _shopName  = 'Aliyan General Store';
   String? _photoPath;
 
   // ─── Entry animation ─────────────────────────────────────────────────────────

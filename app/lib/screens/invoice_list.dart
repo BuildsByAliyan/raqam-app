@@ -373,8 +373,8 @@ class _InvoiceListScreenState extends State<InvoiceListScreen>
     );
   }
 
-  PageRoute _slideRoute(Widget screen) {
-    return PageRouteBuilder(
+  PageRoute<T> _slideRoute<T>(Widget screen) {
+    return PageRouteBuilder<T>(
       pageBuilder: (_, animation, __) => screen,
       transitionDuration: const Duration(milliseconds: 300),
       transitionsBuilder: (_, animation, __, child) => SlideTransition(
@@ -1138,6 +1138,7 @@ class _InvoiceCard extends StatelessWidget {
   final VoidCallback?        onCollectPayment;
 
   const _InvoiceCard({
+    super.key,
     required this.invoice,
     required this.formatAmount,
     required this.onTap,

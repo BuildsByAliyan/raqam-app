@@ -368,7 +368,7 @@ class _DashboardHomeScreenState extends State<DashboardHomeScreen>
 
   // Shop profile — loaded directly from SharedPreferences (see _loadProfile
   // below). No separate store class; Settings writes the same two keys.
-  String  _shopName  = 'Ilyas Store';
+  String  _shopName  = 'Aliyan General Store';
   String? _photoPath;
 
   // ⚠️ Keep these two keys IDENTICAL to the ones used in settings.dart —
@@ -674,8 +674,8 @@ class _DashboardHomeScreenState extends State<DashboardHomeScreen>
     }
   }
 
-  PageRoute _slideRoute(Widget screen) {
-    return PageRouteBuilder(
+  PageRoute<T> _slideRoute<T>(Widget screen) {
+    return PageRouteBuilder<T>(
       pageBuilder: (_, animation, __) => screen,
       transitionDuration: const Duration(milliseconds: 300),
       transitionsBuilder: (_, animation, __, child) => SlideTransition(
@@ -1963,7 +1963,7 @@ class _SalesHeroCardState extends State<_SalesHeroCard> {
                           ),
                           const Spacer(),
                           Text(
-                            'VISA',
+                            'RAQAM',
                             style: GoogleFonts.plusJakartaSans(
                               fontSize:      16,
                               fontWeight:    FontWeight.w900,

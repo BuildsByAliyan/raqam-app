@@ -751,7 +751,7 @@ class _UdhaarBookScreenState extends State<UdhaarBookScreen>
     }
   }
 
-  PageRoute _slideRoute(Widget screen) => PageRouteBuilder(
+  PageRoute<T> _slideRoute<T>(Widget screen) => PageRouteBuilder<T>(
         pageBuilder: (_, animation, __) => screen,
         transitionDuration: const Duration(milliseconds: 300),
         transitionsBuilder: (_, animation, __, child) => SlideTransition(

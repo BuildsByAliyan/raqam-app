@@ -440,7 +440,7 @@ class _StockListScreenState extends State<StockListScreen>
   // everywhere, live, without needing a shared state package.
   static const String _kProfileNameKey  = 'shop_profile_name';
   static const String _kProfilePhotoKey = 'shop_profile_photo_path';
-  String  _shopName  = 'Ilyas Store';
+  String  _shopName  = 'Aliyan General Store';
   String? _photoPath;
 
   // ─── Entry animation ─────────────────────────────────────────────────────────

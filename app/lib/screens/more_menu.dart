@@ -94,7 +94,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
   static const String _kProfileNameKey  = 'shop_profile_name';
   static const String _kProfilePhotoKey = 'shop_profile_photo_path';
 
-  String  _shopName  = 'Ilyas Store';
+  String  _shopName  = 'Aliyan General Store';
   String? _photoPath;
   final int _navIndex = 3;
 
@@ -383,8 +383,8 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
     );
   }
 
-  PageRoute _slideRoute(Widget screen) {
-    return PageRouteBuilder(
+  PageRoute<T> _slideRoute<T>(Widget screen) {
+    return PageRouteBuilder<T>(
       pageBuilder: (_, animation, __) => screen,
       transitionDuration: const Duration(milliseconds: 300),
       transitionsBuilder: (_, animation, __, child) => SlideTransition(

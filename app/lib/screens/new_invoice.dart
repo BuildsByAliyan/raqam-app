@@ -544,7 +544,7 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
   // Same two SharedPreferences keys Dashboard / Sales Analytics / Settings
   // already read & write, so the avatar shown here is always the real,
   // current shop photo — not a disconnected placeholder.
-  String _shopName = 'Ilyas Store';
+  String _shopName = 'Aliyan General Store';
   String? _photoPath;
   static const String _kProfileNameKey = 'shop_profile_name';
   static const String _kProfilePhotoKey = 'shop_profile_photo_path';

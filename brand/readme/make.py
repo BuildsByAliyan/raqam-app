@@ -1,6 +1,6 @@
 """README ki animated SVG images banata hai:  python3 brand/readme/make.py
 Fonts website/node_modules se aate hain (pehle `npm ci`)."""
-import base64, pathlib
+import base64, pathlib, re
 
 HERE = pathlib.Path(__file__).parent
 FONTS = HERE.parents[1] / "website/node_modules/@fontsource-variable"
@@ -32,6 +32,18 @@ def r(x, y, w, h, rx=16, fill=G, extra=""):
 def mark(x, y, size, fill="#fff", extra=""):
     return f'<g transform="translate({x} {y}) scale({size/300})" fill="{fill}" {extra}>' + "".join(f'<path d="{d}"/>' for d in MARK) + "</g>"
 
+ICONS = dict(re.findall(r"  (\w+): '(.*)',?", (HERE.parents[1] / "website/src/components/phone/icons.ts").read_text()))
+
+def ic(name, cx, cy, size, fill="#fff"):
+    return f'<g transform="translate({cx - size / 2} {cy - size / 2}) scale({size / 24})" fill="{fill}">{ICONS[name]}</g>'
+
+def nav(on):
+    s = r(0, 510, 280, 70, 34, "#0F0F0F")
+    for i, (icon, n) in enumerate([("home", "HOME"), ("receipt", "INVOICE"), ("book", "KHATA"), ("more", "MORE")]):
+        c = P if i == on else "#6B6B6B"
+        s += ic(icon, 40 + i * 67, 535, 22, c) + t(40 + i * 67, 561, n, 9, c, 700, "middle")
+    return s
+
 def anim(cls, delay, body):
     return f'<g class="{cls}" style="animation-delay:{delay}s">{body}</g>'
 
@@ -42,24 +54,21 @@ def row(y, a, b, c, light=False, red=False):
             + t(68, y + 23, a, 13, fg) + t(68, y + 40, b, 11, M, 500) + t(252, y + 31, c, 13, "#EF4444" if red else fg, 700, "end"))
 
 def home():
-    s = r(0, 0, 280, 580, 36, "#0F0F0F") + mark(24, 50, 22, P) + t(56, 67, "ALIYAN STORE", 14, w=700)
+    s = r(0, 0, 280, 580, 36, "#0F0F0F") + ic("menu", 28, 62, 20) + t(48, 60, "Aliyan Store", 14, w=700) + t(48, 75, "Hi", 10, M, 500) + ic("bell", 220, 62, 21) + ic("logout", 254, 62, 19)
     s += r(16, 88, 248, 108, 22, P) + t(36, 115, "AAJ KI SALE", 10, N, 700) + t(36, 150, "PKR 12,540", 30, N, 700)
     s += r(36, 162, 130, 20, 10, "#0C101022") + t(46, 176, "62% of daily target", 10, N, 600)
-    for i, n in enumerate(["Udhaar", "Stock", "Barcode", "AI"]):
+    for i, (icon, n) in enumerate([("book", "Udhaar"), ("box", "Stock"), ("scan", "Barcode"), ("spark", "AI Assistant")]):
         x = 45 + i * 63
-        s += f'<circle cx="{x}" cy="230" r="21" fill="#fff"/>' + t(x, 236, n[0], 16, N, 700, "middle") + t(x, 268, n, 10, "#ccc", 500, "middle")
+        s += f'<circle cx="{x}" cy="230" r="21" fill="#F8F8F8"/>' + ic(icon, x, 230, 21, "#1A1206") + t(x, 268, n, 9, "#E0E0E0", 600, "middle")
     s += r(0, 286, 280, 294, 30, "#F8F8F8") + r(16, 304, 248, 40, 20, P) + t(140, 329, "+ NAYA BILL BANAO", 13, N, 700, "middle")
     s += t(18, 370, "Recent invoices", 12, N, 700) + row(380, "Ahmed Raza", "INV-1012", "3,700", True) + row(438, "Bilal Traders", "INV-1011", "9,600", True)
-    s += r(0, 510, 280, 70, 34, "#0F0F0F")
-    for i, n in enumerate(["HOME", "INVOICE", "KHATA", "MORE"]):
-        s += t(40 + i * 67, 550, n, 10, L if i == 0 else "#666", 700, "middle")
-    return s
+    return s + nav(0)
 
 def khata():
     s = r(0, 0, 280, 580, 36, "#0F0F0F") + t(20, 70, "KHATA BOOK", 17, w=700)
     s += r(16, 88, 248, 90, 22, P) + t(36, 116, "LENA BAAKI HAI", 10, N, 700) + t(36, 153, "PKR 11,660", 30, N, 700)
     s += row(196, "Kamran Sheikh", "4 din se", "4,200") + row(256, "Ahmed Raza", "21 din se", "6,500", red=True) + row(316, "Hira Fatima", "12 din se", "960")
-    return s + r(16, 388, 248, 42, 21, "#25D366") + t(140, 414, "WhatsApp par yaad dilayein", 12, N, 700, "middle")
+    return s + r(16, 388, 248, 42, 14, P) + ic("add", 100, 409, 18, N) + t(152, 414, "Naya Udhaar", 12, N, 700, "middle") + nav(2)
 
 def stats():
     s = r(0, 0, 280, 580, 36, "#0F0F0F") + t(20, 70, "SALES ANALYTICS", 17, w=700) + t(20, 108, "IS HAFTE", 10, M, 700)
