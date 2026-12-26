@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,8 +26,15 @@ late MockFirebaseAuth demoAuth;
 Timer? _saveTimer;
 
 Future<void> initDemoBackend() async {
-  final prefs = await SharedPreferences.getInstance();
-  final email = prefs.getString(sessionKey);
+  // Phone ki storage na chale to bhi app khule: data sirf memory mein rahega.
+  SharedPreferences? prefs;
+  try {
+    prefs = await SharedPreferences.getInstance()
+        .timeout(const Duration(seconds: 5));
+  } catch (e) {
+    debugPrint('Demo storage nahi khuli: $e');
+  }
+  final email = prefs?.getString(sessionKey);
 
   demoDb = FakeFirebaseFirestore();
   demoAuth = MockFirebaseAuth(
@@ -38,12 +46,17 @@ Future<void> initDemoBackend() async {
     ),
   );
 
-  final saved = prefs.getString(_dataKey);
-  if (saved == null) {
-    await _seed();
-  } else {
-    await _restore(jsonDecode(saved) as Map<String, dynamic>);
+  final saved = prefs?.getString(_dataKey);
+  var restored = false;
+  if (saved != null) {
+    try {
+      await _restore(jsonDecode(saved) as Map<String, dynamic>);
+      restored = true;
+    } catch (e) {
+      debugPrint('Purana demo data kharab tha: $e');
+    }
   }
+  if (!restored) await _seed();
   _watch();
 }
 

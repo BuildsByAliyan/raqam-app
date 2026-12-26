@@ -144,3 +144,36 @@ d = ('<style>.tk{animation:tk 18s linear infinite}@keyframes tk{to{transform:tra
      + "".join(t(i * 600, 245, "Bill  •  Udhaar  •  Stock  •  Barcode  •  Reports", 24, w=700) for i in range(4)) + "</g>")
 save("download", 1200, 270, "Demo app download karein. Login demo@raqam.test, password raqam123", d, P)
 print("bana diye:", sorted(p.name for p in HERE.glob("*.svg")))
+
+# 6. Section headings aur brand card
+def heading(name, title, sub):
+    body = ('<style>.ln{animation:ln 3s cubic-bezier(.2,.9,.2,1) infinite alternate;transform-box:fill-box;transform-origin:left}@keyframes ln{from{transform:scaleX(.25)}}</style>'
+            + mark(1070, -30, 170, "#F7931E22") + r(48, 38, 10, 74, 5, P) + anim("up", 0, t(82, 80, title, 46, w=800) + t(84, 114, sub, 20, M, 500))
+            + r(900, 72, 140, 6, 3, P, 'class="ln"'))
+    save(f"h-{name}", 1200, 150, title, body, S)
+
+heading("screens", "App ki screens", "Aaj ki sale se le kar udhaar tak")
+heading("features", "Features", "Dukaan ke rozana ke kaam")
+heading("flow", "Client ka safar", "Link se le kar apni app tak")
+heading("start", "Demo chalayein", "Login pehle se bhara hota hai")
+heading("tech", "Project ke andar", "Folders, tools aur brand")
+
+c = mark(40, 40, 70, P) + t(130, 92, "RAQAM brand", 34, w=800)
+for i, (hexa, n) in enumerate([(P, "Orange"), ("#0C1010", "Near black"), ("#222222", "Tile"), ("#474743", "Border"), ("#8D8D87", "Muted"), ("#FFEBD6", "Tint"), ("#FFFFFF", "White")]):
+    x = 40 + i * 162
+    dark = hexa in (P, "#FFEBD6", "#FFFFFF", "#8D8D87")
+    c += anim("up", i * .12, r(x, 150, 148, 180, 22, hexa, 'stroke="#FFFFFF22"') + t(x + 18, 282, n, 17, N if dark else "#fff", 700) + t(x + 18, 308, hexa, 14, N if dark else M, 500))
+c += t(40, 385, "Outfit for headings   |   Figtree for text   |   Flutter   |   Next.js   |   GitHub Actions", 20, M, 500)
+save("brand", 1200, 420, "RAQAM brand colors aur tools", c, S)
+
+# 7. Designer card: studio logo apne aap banta hai
+LOGO = ("M1276 471.5H785C600 471.5 486 600 486 790V1135C486 1330 610 1460.5 800 1460.5H1240C1360 1460.5 1446 1380 1446 1260"
+        "C1446 1140 1360 1059.5 1240 1059.5H813C704 1059.5 629.5 985 629.5 882C629.5 778 704 704.5 813 704.5H1276")
+def logo(x, y, size, color, width, extra=""):
+    return (f'<g transform="translate({x} {y}) scale({size / 1122}) translate(-405 -390)"><path d="{LOGO}" fill="none" stroke="{color}" '
+            f'stroke-width="{width}" stroke-linecap="round" {extra}/></g>')
+d = ('<style>.dr{stroke-dasharray:1;animation:dr 6s cubic-bezier(.6,0,.2,1) infinite}@keyframes dr{0%{stroke-dashoffset:1}35%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}</style>'
+     + logo(820, -90, 520, "#F7931E33", 40) + r(48, 48, 204, 204, 36, "#000") + logo(80, 80, 140, "#fff", 61, 'class="dr" pathLength="1"')
+     + t(296, 110, "Designed by", 22, M, 500) + anim("up", .2, t(292, 186, "Aliyan", 82, w=800))
+     + anim("up", .4, t(296, 232, "Creative Studio", 26, P, 700)))
+save("designer", 1200, 300, "Designed by Aliyan, Creative Studio", d, S)

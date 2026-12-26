@@ -7,7 +7,7 @@ export const site = {
   repoUrl: "https://github.com/BuildsByAliyan/raqam-app",
   // GitHub Actions har build ko Releases mein isi naam se daalta hai.
   apkUrl: "https://github.com/BuildsByAliyan/raqam-app/releases/latest/download/raqam-demo.apk",
-  whatsapp: "", // khaali ho to GitHub par message wala button // format: 923001234567
+  whatsapp: "923700256087", // khaali ho to GitHub par message wala button // format: 923001234567
 };
 
 export const whatsappUrl = site.whatsapp
