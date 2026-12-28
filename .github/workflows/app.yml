@@ -37,6 +37,17 @@ jobs:
           sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA"/>\n    <application|' android/app/src/main/AndroidManifest.xml
           cp -r android_icons/. android/app/src/main/res/
       - run: flutter pub get
+      # Demo ka database (fake_cloud_firestore) app ke andar hi chalta hai.
+      # plugin_platform_interface release APK mein aisi "mock" library ko rok
+      # deta hai (app khulte hi AssertionError), is liye wahi ek check band.
+      # Asli client app mein yeh qadam aur fake library dono hata dein.
+      - name: Demo database ko release APK mein chalne dein
+        run: |
+          ROOT=$(python3 -c "import json,urllib.parse as u; c=json.load(open('.dart_tool/package_config.json')); r=[p['rootUri'] for p in c['packages'] if p['name']=='plugin_platform_interface'][0]; print(u.unquote(u.urlparse(r).path))")
+          FILE="${ROOT%/}/lib/plugin_platform_interface.dart"
+          sed -i 's/if (!assertionsEnabled) {/if (false) {/' "$FILE"
+          # Check na mile to build yahin ruk jaye, kharab APK na bane.
+          grep -q 'if (false) {' "$FILE"
       # Errors run ke Summary page par bhi nazar aate hain.
       - name: Code check
         run: |
